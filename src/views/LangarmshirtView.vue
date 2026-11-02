@@ -8,6 +8,12 @@ import {jsPDF} from 'jspdf'
 import 'svg2pdf.js'
 import logoGross from '@/assets/Logos/MMLogoMiauMass.svg'
 import logoKleinRaw from '@/assets/Logos/MLogoMiauMass.svg?raw'
+import foto1 from '@/assets/FotosLangarmshirt/LangarmshirtFoto1.jpg'
+import foto2 from '@/assets/FotosLangarmshirt/LangarmshirtFoto2.jpg'
+import foto3 from '@/assets/FotosLangarmshirt/LangarmshirtFoto3.jpg'
+import foto4 from '@/assets/FotosLangarmshirt/LangarmshirtFoto4.jpg'
+import zeichnung from '@/assets/FotosLangarmshirt/LangarmshirtZeichnung.png'
+import modelllaengeBild from '@/assets/IconsAlleSchnittmuster/Modelllaenge.svg'
 
 // Inhalt vom kleinen Logo ohne äusseres <svg>-Tag, damit es direkt in die Schnittteile eingefügt werden kann
 const logoKleinInhalt = logoKleinRaw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
@@ -71,6 +77,10 @@ const measurementsCalc = computed(() => [
   {id: 'ArD+', value: getVal('ArD')+1.5},
   {id: 'OaW', value: getVal('OaU')}
 ])
+
+// Modelllänge hat ein eigenes Feld, darum aus der normalen Liste nehmen
+const modelllaenge = computed(() => measurements.value.find(m => m.id === 'MoL'))
+const andereMasse = computed(() => measurements.value.filter(m => m.id !== 'MoL'))
 
 const statusMessage = ref('')
 
@@ -674,22 +684,44 @@ const downloadA4PDF = async () => {
   <div class="app-container">
     <div class="info-header">
       <h1>Langarmshirt</h1>
-      <p>(Info's zum Schnittmuster)</p>
-      
-      <button @click="saveToFirebase">Änderungen speichern</button>
-      <button @click="downloadA4PDF" class="btn-pdf">PDF herunterladen</button>
-      <span v-if="statusMessage">{{ statusMessage }}</span>
+
+      <!-- Bildercollage: grosses Foto links, drei Fotos in der Mitte, Zeichnung rechts -->
+      <div class="collage">
+        <img :src="foto1" alt="Langarmshirt von vorne" class="collage-gross" />
+        <img :src="foto3" alt="Langarmshirt von hinten" class="collage-oben" />
+        <img :src="foto4" alt="Logo auf dem Langarmshirt" class="collage-unten1" />
+        <img :src="foto2" alt="Langarmshirt getragen" class="collage-unten2" />
+        <img :src="zeichnung" alt="Technische Zeichnung Langarmshirt" class="collage-zeichnung" />
+      </div>
+
+      <div class="info-text">
+        <h2>Langarmshirt</h2>
+        <p>Ein lockeres Basic für jeden Tag: Das Langarmshirt hat einen geraden, bequemen Schnitt, einen Rundhalsausschnitt mit Bündchen und einen einfachen, angesetzten Ärmel. Der Schnitt ist unisex und passt deshalb für Damen und Herren gleichermassen.</p>
+        <p>Weil das Schnittmuster nach deinen eigenen Massen erstellt wird, sitzt es genau so, wie es soll. Die Länge bestimmst du selbst über die Modelllänge: von hüftlang bis länger, ganz nach deinem Geschmack.</p>
+        <p>Die Konstruktion ist einfach und gut zu nähen, ideal also auch für Anfänger:innen. Nähen kannst du das Shirt aus Jersey oder Sweat, wichtig ist nur, dass der Stoff dehnbar ist.</p>
+
+        <h3>Auf einen Blick</h3>
+        <ul>
+          <li>Passform: locker, gerade, unisex</li>
+          <li>Ausschnitt: Rundhals mit Bündchen</li>
+          <li>Ärmel und Saum: umgenäht</li>
+          <li>Stoff: dehnbare Stoffe wie Jersey oder Sweat</li>
+          <li>Schwierigkeit: anfängerfreundlich</li>
+          <li>Nahtzugabe: nicht enthalten, bitte beim Zuschneiden hinzufügen</li>
+          <li>Nähanleitung: nicht enthalten</li>
+        </ul>
+      </div>
     </div>
 
     <!-- MAIN: Links SVG, Rechts Inputs -->
     <div class="content-layout">
-      
-      <!-- LINKS: SVG Anzeige (Verkleinert, mit weißem Hintergrund und 2 Pfaden) -->
+
+      <!-- LINKS: SVG Anzeige (Verkleinert, mit weissem Hintergrund und 2 Pfaden) -->
       <div class="svg-container">
         <h2>Schnittmuster</h2>
-        
+
         <!-- Für die sichtbare Vorschau -->
-        <svg :viewBox="'0 0 ' + svgDimensions.width + ' ' + svgDimensions.height" class="pattern-svg">          <!-- Weißer Hintergrund für das SVG -->
+        <svg :viewBox="'0 0 ' + svgDimensions.width + ' ' + svgDimensions.height" class="pattern-svg">          <!-- Weisser Hintergrund für das SVG -->
     
           <rect width="100%" height="100%" fill="white" />
 
@@ -730,6 +762,8 @@ const downloadA4PDF = async () => {
             <text x="10" y="20" font-size="11" fill="#676767">Ärmel</text>
           </g>
         </svg>
+
+        <button @click="downloadA4PDF" class="btn-pdf">PDF herunterladen</button>
       </div>
 
       <div style="display:none;">
@@ -810,11 +844,30 @@ const downloadA4PDF = async () => {
 
       <!-- RECHTS: Inputs -->
       <div class="inputs-container">
-        <h3>Benötigte Maße</h3>
-        
+        <!-- Spezialfeld Modelllänge -->
+        <div class="modelllaenge-box">
+          <img :src="modelllaengeBild" alt="Modelllänge am Körper" class="modelllaenge-bild" />
+          <div>
+            <h2>Modelllänge</h2>
+            <p>Die Modelllänge beschreibt die Länge vom oberen Ende der Schulternaht zum unteren Rand des Kleidungsstücks.</p>
+            <div class="input-field-wrapper">
+              <input
+                type="number"
+                :id="modelllaenge.id"
+                v-model.number="modelllaenge.value"
+                :placeholder="modelllaenge.default"
+                step="0.5"
+              />
+              <span>{{ modelllaenge.unit }}</span>
+            </div>
+          </div>
+        </div>
+
+        <h2>Benötigte Masse</h2>
+
         <div class="inputs-scroll">
-          <div v-for="item in measurements" :key="item.id" class="input-item">
-            <label :for="item.id">{{ item.label }} ({{ item.id }})</label>
+          <div v-for="item in andereMasse" :key="item.id" class="input-item">
+            <label :for="item.id">{{ item.label }}</label>
             <div class="input-field-wrapper">
               <input 
                 type="number" 
@@ -826,6 +879,11 @@ const downloadA4PDF = async () => {
               <span>{{ item.unit }}</span>
             </div>
           </div>
+        </div>
+
+        <div class="action-container">
+          <button @click="saveToFirebase">Änderungen speichern</button>
+          <span v-if="statusMessage">{{ statusMessage }}</span>
         </div>
       </div>
 
@@ -840,11 +898,62 @@ const downloadA4PDF = async () => {
 }
 
 .info-header {
-  background: #fff;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
   margin-bottom: 20px;
+}
+
+/* Collage wie Vorlage: 4 Spalten, 2 Reihen */
+.collage {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1.15fr 2.5fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  height: 400px;
+  max-width: 1000px;
+}
+
+.collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+
+.collage-gross {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.collage-oben {
+  grid-column: 2 / 4;
+  grid-row: 1;
+}
+
+.collage-unten1 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.collage-unten2 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.collage .collage-zeichnung {
+  grid-column: 4;
+  grid-row: 1 / 3;
+  object-fit: contain;
+  background: #fff;
+}
+
+.info-text {
+  max-width: 1000px;
+}
+
+.action-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 .content-layout {
@@ -870,10 +979,23 @@ const downloadA4PDF = async () => {
 
 .inputs-container {
   flex: 1.2;
+}
+
+/* weisser Kasten, gleich wie bei der Vorschau */
+.modelllaenge-box {
+  display: flex;
+  gap: 20px;
+  align-items: center;
   background: #fff;
   padding: 15px;
   border: 1px solid #ddd;
   border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.modelllaenge-bild {
+  width: 100px;
+  flex-shrink: 0;
 }
 
 .inputs-scroll {

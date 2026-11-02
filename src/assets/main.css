@@ -4,8 +4,13 @@
   padding: 0;
 }
 
+:root {
+  /* Hier die Schriftart für die ganze Webseite ändern */
+  --schrift-text: 'Inter', sans-serif;
+}
+
 body {
-  font-family: 'Space Mono', sans-serif;
+  font-family: var(--schrift-text);
   font-size: 18px;
   color: #313131;
   background-color: #ececec;
@@ -30,8 +35,13 @@ h2 {
 }
 
 p {
-  font-family: Arial, Helvetica, sans-serif;
   margin-bottom: 1rem;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 ul {
