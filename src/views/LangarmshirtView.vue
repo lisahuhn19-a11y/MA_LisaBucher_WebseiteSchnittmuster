@@ -849,7 +849,7 @@ const downloadA4PDF = async () => {
           <img :src="modelllaengeBild" alt="Modelllänge am Körper" class="modelllaenge-bild" />
           <div>
             <h2>Modelllänge</h2>
-            <p>Die Modelllänge beschreibt die Länge vom oberen Ende der Schulternaht zum unteren Rand des Kleidungsstücks.</p>
+            <p class="modelllaenge-text">Die Modelllänge beschreibt die Länge vom oberen Ende der Schulternaht zum unteren Rand des Kleidungsstücks.</p>
             <div class="input-field-wrapper">
               <input
                 type="number"
@@ -996,6 +996,15 @@ const downloadA4PDF = async () => {
 .modelllaenge-bild {
   width: 100px;
   flex-shrink: 0;
+}
+
+/* gleicher Stil wie .instruction-placeholder bei Messen 3 */
+.modelllaenge-text {
+  background: #deccef;
+  border-left: 4px solid #340064;
+  padding: 10px;
+  margin: 16px 0;
+  color: #000000;
 }
 
 .inputs-scroll {
