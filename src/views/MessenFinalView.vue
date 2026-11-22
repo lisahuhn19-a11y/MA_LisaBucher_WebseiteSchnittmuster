@@ -81,6 +81,12 @@ const selectedCloth = ref('rock')
 const selectedSize = ref('M')
 const activeFrames = ref(['front'])
 const activeMeasurementId = ref(null)
+const currentAspect = computed(() => {
+    if (activeMeasurement.value?.zoom) {
+        return 'xMidYMin slice'
+    }
+    return 'xMidYMid meet'
+})
 
 const sizeChart = {
     S: {KoeH:168, BrU:84, uBrU:74, TaU:68, HueU:94, HaU:35.4, HlB:6.4, AlT:19.7, gRueL: 41.4, HueT: 21, gBrT:27.3, gVL: 44.7, oRueB: 17.2, gRueB: 16, gArD: 8.6, gBrB: 17.4, BrPA: 8.4, SuB: 12.1, SuWi: 20, ArL: 59.8, OaU: 26.8, HagU: 15.4, sTaA: 106, OsU: 53.8, SiH: 25.7, SrH: 80.3, FeU: 24, vTaA: 42.9, hTaA: 40.9, sTaH: 102, RueL: 41.4, BrT: 27.3, KnU: 35.5, uKnU: 31.5, WaU: 34.5, RiU: 20},
@@ -91,34 +97,34 @@ const sizeChart = {
 
 const measurements = ref([
     {id: 'KoeH', label: 'Körperhöhe', frames: ['front'], value: sizeChart.M.KoeH, unit: 'cm', tags:['top', 'shirt'], instruction: 'Die Körperhöhe wird von der Schädeldecke bis zur Fusssohle gemessen, das heisst ohne Schuhe und ohne voluminöse Kopfbehaarung.'},
-    {id: 'BrU', label: 'Brustumfang', frames: ['front'], value: sizeChart.M.BrU, unit: 'cm', tags:['top', 'shirt'], instruction: 'Das Massband wird waagrecht über die Brustpunkte gelegt, unter den Armen hindurchgeführt und etwas über den unteren Ansatz der Schulterblätter angehoben.'},
-    {id: 'TaU', label: 'Taillenumfang waagerecht', frames: ['front'], value: sizeChart.M.TaU, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt'], instruction: 'Das Massband wird knapp unterhalb der schmalsten Stelle des Körpers umgelegt. Es liegt seitlich an der engsten Stelle des Körpers und möglichst waagerecht zum Boden.'},
-    {id: 'HueU', label: 'Hüftumfang', frames: ['front'], value: sizeChart.M.HueU, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt'], instruction: 'Das Massband wird um die breiteste Stelle des Gesässes gelegt. Bewege das Massband etwas nach oben und unten, um sicherzugehen, dass du die breiteste Stelle erwischt hast.'},
-    {id: 'vTaA', label: 'vorderer Taillenabstand', frames: ['side'], value: sizeChart.M.vTaA, unit: 'cm', tags:['rock'], instruction: 'Miss den vorderen Abstand zwischen der waagerechten Taille und der natürliche Taille'},
-    {id: 'sTaA', label: 'seitlicher Taillenabstand', frames: ['side'], value: sizeChart.M.sTaA, unit: 'cm', tags:['rock'], instruction: 'Miss den seitlichen Abstand zwischen der waagerechten Taille und der natürliche Taille'},
-    {id: 'hTaA', label: 'hinterer Taillenabstand', frames: ['side'], value: sizeChart.M.hTaA, unit: 'cm', tags:['rock'], instruction: 'Miss den hinteren Abstand zwischen der waagerechten Taille und der natürliche Taille'},
+    {id: 'BrU', label: 'Brustumfang', frames: ['front'], zoom: true, value: sizeChart.M.BrU, unit: 'cm', tags:['top', 'shirt'], instruction: 'Das Massband wird waagrecht über die Brustpunkte gelegt, unter den Armen hindurchgeführt und etwas über den unteren Ansatz der Schulterblätter angehoben.'},
+    {id: 'TaU', label: 'Taillenumfang waagerecht', frames: ['front'], zoom: true, value: sizeChart.M.TaU, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt'], instruction: 'Das Massband wird knapp unterhalb der schmalsten Stelle des Körpers umgelegt. Es liegt seitlich an der engsten Stelle des Körpers und möglichst waagerecht zum Boden.'},
+    {id: 'HueU', label: 'Hüftumfang', frames: ['front'], zoom: true, value: sizeChart.M.HueU, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt'], instruction: 'Das Massband wird um die breiteste Stelle des Gesässes gelegt. Bewege das Massband etwas nach oben und unten, um sicherzugehen, dass du die breiteste Stelle erwischt hast.'},
+    {id: 'vTaA', label: 'vorderer Taillenabstand', frames: ['side'], zoom: true, value: sizeChart.M.vTaA, unit: 'cm', tags:['rock'], instruction: 'Miss den vorderen Abstand zwischen der waagerechten Taille und der natürliche Taille'},
+    {id: 'sTaA', label: 'seitlicher Taillenabstand', frames: ['side'], zoom: true, value: sizeChart.M.sTaA, unit: 'cm', tags:['rock'], instruction: 'Miss den seitlichen Abstand zwischen der waagerechten Taille und der natürliche Taille'},
+    {id: 'hTaA', label: 'hinterer Taillenabstand', frames: ['side'], zoom: true, value: sizeChart.M.hTaA, unit: 'cm', tags:['rock'], instruction: 'Miss den hinteren Abstand zwischen der waagerechten Taille und der natürliche Taille'},
     {id: 'sTaH', label: 'seitliche Taillenhöhe', frames: ['front'], value: sizeChart.M.sTaH, unit: 'cm', tags:['hose'], instruction: 'Auf einer Seite des Körpers wird der Abstand zwischen der Taille und dem Boden gemessen'},
-    {id: 'gRueL', label: 'Rückenlänge', frames: ['side'], value: sizeChart.M.gRueL, unit: 'cm', tags:['top', 'shirt'], instruction: 'vom 7. Halswirbel wird entlang der Wirbelsäule bis zur Taille gemessen'},
-    {id: 'gBrT', label: 'Brusttiefe', frames: ['side'], value: sizeChart.M.gBrT, unit: 'cm', tags:['top', 'shirt'], instruction: 'vom 7. Halswirbel wird eng um den Hals bis zum Brustpunkt gemessen'},
-    {id: 'gVL', label: 'Vorderlänge', frames: ['side'], value: sizeChart.M.gVL, unit: 'cm', tags:['top', 'shirt'], instruction: 'vom 7. Halswirbel wird entlang des Halses über den Brustpunkt bis zur Taille gemessen'},
-    {id: 'oRueB', label: 'obere Rückenbreite', frames: ['back'], value: sizeChart.M.oRueB, unit: 'cm', tags:[], instruction: 'Miss den Abstand zwischen den Armansatzfalten über die Schulterblätter'},
-    {id: 'AlT', label: 'Armlochtiefe', frames: ['side'], value: sizeChart.M.AlT, unit: 'cm', tags:['top', 'shirt'], instruction: 'vom 7. Halswirbel entlang der Wirbelsäule bis zur Höhe der gemessenen Rückenbreite messen'},
-    {id: 'gRueB', label: 'gemessene Rückenbreite', frames: ['back'], value: sizeChart.M.gRueB, unit: 'cm', tags:['top'], instruction: 'Führe das Massband unter den Armansätzen durch und miss den Abstand zwischen der Hinterseiten der Arme'},
-    {id: 'gBrB', label: 'Brustbreite', frames: ['front'], value: sizeChart.M.gBrB, unit: 'cm', tags:['top'], instruction: 'Führe das Massband über die Brustpunkte bis unter die Armansätze. Miss die Strecke zwischen den beiden vorderen Armansätzen'},
-    {id: 'BrPA', label: 'Brustpunktabstand', frames: ['front'], value: sizeChart.M.BrPA, unit: 'cm', tags:['shirt'], instruction: 'Miss zwischen den beiden Brustpunkten'},
-    {id: 'SuB', label: 'Schulterbreite', frames: ['front'], value: sizeChart.M.SuB, unit: 'cm', tags:['top', 'shirt'], instruction: 'Miss zwischen dem höchsten Punkt der Schulter (bei der Halslochnaht) bis zum äussersten seitlichen Punkt der Schulter'},
-    {id: 'OaU', label: 'Oberarmumfang', frames: ['arm'], value: sizeChart.M.OaU, unit: 'cm', tags:['shirt'], instruction: 'Miss beim natürlich herabhängenden Arm den Umfang an der stärkste Stelle unterhalb der Achselhöhle'},
-    {id: 'HagU', label: 'Handgelenkumfang', frames: ['front'], value: sizeChart.M.HagU, unit: 'cm', tags:['shirt'], instruction: 'Miss den Umfang über die stärkste Stelle des Handgelenk-Knöchel'},
-    {id: 'SuWi', label: 'Schulterwinkel', frames: ['front'], value: sizeChart.M.SuWi, unit: '°', tags:['top', 'shirt'], instruction: 'Miss mit einem Geodreieck den Winkel zwischen der Horizontalen und der Schulterbreite'},
-    {id: 'HueT', label: 'Hüfttiefe', frames: ['front'], value: sizeChart.M.HueT, unit: 'cm', tags:['rock', 'top', 'shirt'], instruction: 'Miss den Abstand zwischen der Taille und dem Hüftumfang an der Seite des Körpers'},
-    {id: 'SiH', label: 'Sitzhöhe', frames: ['leg'], value: sizeChart.M.SiH, unit: 'cm', tags:['hose'], instruction: 'Setze dich auf eine ebene Fläche und miss den Abstand zwischen der Taille und der Sitzfläche'},
+    {id: 'gRueL', label: 'Rückenlänge', frames: ['side'], zoom: true, value: sizeChart.M.gRueL, unit: 'cm', tags:['top', 'shirt'], instruction: 'vom 7. Halswirbel wird entlang der Wirbelsäule bis zur Taille gemessen'},
+    {id: 'gBrT', label: 'Brusttiefe', frames: ['side'], zoom: true, value: sizeChart.M.gBrT, unit: 'cm', tags:['top', 'shirt'], instruction: 'vom 7. Halswirbel wird eng um den Hals bis zum Brustpunkt gemessen'},
+    {id: 'gVL', label: 'Vorderlänge', frames: ['side'], zoom: true, value: sizeChart.M.gVL, unit: 'cm', tags:['top', 'shirt'], instruction: 'vom 7. Halswirbel wird entlang des Halses über den Brustpunkt bis zur Taille gemessen'},
+    {id: 'oRueB', label: 'obere Rückenbreite', frames: ['back'], zoom: true, value: sizeChart.M.oRueB, unit: 'cm', tags:[], instruction: 'Miss den Abstand zwischen den Armansatzfalten über die Schulterblätter'},
+    {id: 'AlT', label: 'Armlochtiefe', frames: ['side'], zoom: true, value: sizeChart.M.AlT, unit: 'cm', tags:['top', 'shirt'], instruction: 'vom 7. Halswirbel entlang der Wirbelsäule bis zur Höhe der gemessenen Rückenbreite messen'},
+    {id: 'gRueB', label: 'gemessene Rückenbreite', frames: ['back'], zoom: true, value: sizeChart.M.gRueB, unit: 'cm', tags:['top'], instruction: 'Führe das Massband unter den Armansätzen durch und miss den Abstand zwischen der Hinterseiten der Arme'},
+    {id: 'gBrB', label: 'Brustbreite', frames: ['front'], zoom: true, value: sizeChart.M.gBrB, unit: 'cm', tags:['top'], instruction: 'Führe das Massband über die Brustpunkte bis unter die Armansätze. Miss die Strecke zwischen den beiden vorderen Armansätzen'},
+    {id: 'BrPA', label: 'Brustpunktabstand', frames: ['front'], zoom: true, value: sizeChart.M.BrPA, unit: 'cm', tags:['shirt'], instruction: 'Miss zwischen den beiden Brustpunkten'},
+    {id: 'SuB', label: 'Schulterbreite', frames: ['front'], zoom: true, value: sizeChart.M.SuB, unit: 'cm', tags:['top', 'shirt'], instruction: 'Miss zwischen dem höchsten Punkt der Schulter (bei der Halslochnaht) bis zum äussersten seitlichen Punkt der Schulter'},
+    {id: 'OaU', label: 'Oberarmumfang', frames: ['arm'], zoom: true, value: sizeChart.M.OaU, unit: 'cm', tags:['shirt'], instruction: 'Miss beim natürlich herabhängenden Arm den Umfang an der stärkste Stelle unterhalb der Achselhöhle'},
+    {id: 'HagU', label: 'Handgelenkumfang', frames: ['front'], zoom: true, value: sizeChart.M.HagU, unit: 'cm', tags:['shirt'], instruction: 'Miss den Umfang über die stärkste Stelle des Handgelenk-Knöchel'},
+    {id: 'SuWi', label: 'Schulterwinkel', frames: ['front'], zoom: true, value: sizeChart.M.SuWi, unit: '°', tags:['top', 'shirt'], instruction: 'Miss mit einem Geodreieck den Winkel zwischen der Horizontalen und der Schulterbreite'},
+    {id: 'HueT', label: 'Hüfttiefe', frames: ['front'], zoom: true, value: sizeChart.M.HueT, unit: 'cm', tags:['rock', 'top', 'shirt'], instruction: 'Miss den Abstand zwischen der Taille und dem Hüftumfang an der Seite des Körpers'},
+    {id: 'SiH', label: 'Sitzhöhe', frames: ['leg'], zoom: true, value: sizeChart.M.SiH, unit: 'cm', tags:['hose'], instruction: 'Setze dich auf eine ebene Fläche und miss den Abstand zwischen der Taille und der Sitzfläche'},
     {id: 'SrH', label: 'Schritthöhe', frames: ['front'], value: sizeChart.M.SrH, unit: 'cm', tags:['hose'], instruction: 'Miss den Abstand zwischen Schritt und Boden'},
-    {id: 'OsU', label: 'Oberschenkelumfang', frames: ['leg'], value: sizeChart.M.OsU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang an der stärksten Stelle des Oberschenkels'},
-    {id: 'KnU', label: 'Knieumfang', frames: ['leg'], value: sizeChart.M.KnU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang über die stärkste Stelle des Knies'},
-    {id: 'uKnU', label: 'Unterknieumfang', frames: ['leg'], value: sizeChart.M.uKnU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang an der engsten Stelle unter dem Knie'},
-    {id: 'WaU', label: 'Wadenumfang', frames: ['leg'], value: sizeChart.M.WaU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang über die stärkste Stelle der Wade'},
-    {id: 'FeU', label: 'Fesselumfang', frames: ['leg'], value: sizeChart.M.FeU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang über die stärkste Stelle der Fussknöchel'},
-    {id: 'RiU', label: 'Ristumfang', frames: ['leg'], value: sizeChart.M.RiU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang unter der Ferse und über den Rist bei gestrecktem Fuss'}
+    {id: 'OsU', label: 'Oberschenkelumfang', frames: ['leg'], zoom: true, value: sizeChart.M.OsU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang an der stärksten Stelle des Oberschenkels'},
+    {id: 'KnU', label: 'Knieumfang', frames: ['leg'],zoom: true, value: sizeChart.M.KnU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang über die stärkste Stelle des Knies'},
+    {id: 'uKnU', label: 'Unterknieumfang', frames: ['leg'], zoom: true, value: sizeChart.M.uKnU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang an der engsten Stelle unter dem Knie'},
+    {id: 'WaU', label: 'Wadenumfang', frames: ['leg'], zoom: true, value: sizeChart.M.WaU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang über die stärkste Stelle der Wade'},
+    {id: 'FeU', label: 'Fesselumfang', frames: ['leg'], zoom: true, value: sizeChart.M.FeU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang über die stärkste Stelle der Fussknöchel'},
+    {id: 'RiU', label: 'Ristumfang', frames: ['leg'], zoom: true,  value: sizeChart.M.RiU, unit: 'cm', tags:['hose'], instruction: 'Miss den Umfang unter der Ferse und über den Rist bei gestrecktem Fuss'}
 ])
 
 function applyStandardSize() {
@@ -228,6 +234,7 @@ const activeMeasurement = computed(() => {
                     <svg
                         v-show="activeFrames.includes('front')" 
                         viewBox="0 0 200 500" 
+                        :preserveAspectRatio="currentAspect"
                         class="silhouette-svg"
                     >
                         <rect width="100%" height="100%" fill="white"/>
@@ -261,6 +268,7 @@ const activeMeasurement = computed(() => {
                     <svg
                         v-show="activeFrames.includes('side')"
                         viewBox="0 0 200 500"
+                        :preserveAspectRatio="currentAspect"
                         class="silhouette-svg"
                     >
                         <rect width="100%" height="100%" fill="white"/>
@@ -295,6 +303,7 @@ const activeMeasurement = computed(() => {
                     <svg
                         v-show="activeFrames.includes('back')"
                         viewBox="0 0 200 500"
+                        :preserveAspectRatio="currentAspect"
                         class="silhouette-svg"
                     >
                         <rect width="100%" height="100%" fill="white"/>
@@ -312,6 +321,7 @@ const activeMeasurement = computed(() => {
                     <svg
                         v-show="activeFrames.includes('arm')"
                         viewBox="0 0 200 500"
+                        :preserveAspectRatio="currentAspect"
                         class="silhouette-svg"
                     >
                         <rect width="100%" height="100%" fill="white"/>
@@ -325,6 +335,7 @@ const activeMeasurement = computed(() => {
                     <svg 
                         v-show="activeFrames.includes('leg')"
                         viewBox="0 0 200 500"
+                        :preserveAspectRatio="currentAspect"
                         class="silhouette-svg"
                     >
                         <rect width="100%" height="100%" fill="white"/>
