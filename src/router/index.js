@@ -17,6 +17,7 @@ import RegistrierenView from '@/views/RegistrierenView.vue'
 import DatenschutzView from '@/views/DatenschutzView.vue'
 import ImpressumView from '@/views/ImpressumView.vue'
 import MessenFinalView from '@/views/MessenFinalView.vue'
+import AlteVersionenView from '@/views/AlteVersionenView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -30,6 +31,11 @@ const router = createRouter({
       path: '/ueber-mich',
       name: 'ueber-mich',
       component: UeberMichView
+    },
+    {
+      path: '/alteVersionen',
+      name: 'alteVersionen',
+      component: AlteVersionenView
     },
     {
         path: '/gallerie',
