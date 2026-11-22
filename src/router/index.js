@@ -5,6 +5,7 @@ import UeberMichView from '../views/UeberMichView.vue'
 import GallerieView from '@/views/GallerieView.vue'
 import SchnittmusterView from '@/views/SchnittmusterView.vue'
 import LangarmshirtView from '@/views/LangarmshirtView.vue'
+import TShirtView from '@/views/TShirtView.vue'
 import MessenView from '@/views/MessenView.vue'
 import Messen1 from '@/views/Messen1.vue'
 import ProfilView from '@/views/ProfilView.vue'
@@ -15,6 +16,7 @@ import RegistrierenView from '@/views/RegistrierenView.vue'
 
 import DatenschutzView from '@/views/DatenschutzView.vue'
 import ImpressumView from '@/views/ImpressumView.vue'
+import MessenFinalView from '@/views/MessenFinalView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -45,6 +47,11 @@ const router = createRouter({
       component: LangarmshirtView
     },
     {
+      path: '/tshirt',
+      name: 'tshirt',
+      component: TShirtView
+    },
+    {
       path: '/messen',
       name: 'messen',
       component: MessenView
@@ -63,6 +70,11 @@ const router = createRouter({
       path: '/messen3',
       name: 'messen3',
       component: Messen3
+    },
+    {
+      path: '/messenfinal',
+      name: 'messenfinal',
+      component: MessenFinalView
     },
     {
       path: '/login',

@@ -16,11 +16,13 @@ import logo from './assets/Logos/MLogoMiauMass.svg'
         <nav>
           <RouterLink to="/">Startseite</RouterLink>
           <RouterLink to="/schnittmuster">alle Schnittmuster</RouterLink>
-          <RouterLink to="/langarmshirt">Langarmshirt</RouterLink>
+          <!--<RouterLink to="/langarmshirt">Langarmshirt</RouterLink>
+          <RouterLink to="/tshirt">T-Shirt</RouterLink>-->
           <!--<RouterLink to="/messen">Masse nehmen</RouterLink> -->
-          <RouterLink to="/messen1">Messen 1</RouterLink>
+          <!--<RouterLink to="/messen1">Messen 1</RouterLink>
           <RouterLink to="/messen2">Messen 2</RouterLink>
-          <RouterLink to="/messen3">Messen 3</RouterLink>
+          <RouterLink to="/messen3">Messen 3</RouterLink>-->
+          <RouterLink to="/messenfinal">Masse nehmen</RouterLink>
           <!--<RouterLink to="/gallerie">Gallerie</RouterLink> -->
           <RouterLink to="/ueber-mich">Über mich</RouterLink>
           <!--<RouterLink to="/login">Login</RouterLink> -->
@@ -89,13 +91,13 @@ nav a:last-child {
 nav a {
   margin-left: 1.5rem;
   text-decoration: none;
-  color: #e1e1e1;
+  color: #FFDA24;
   font-weight: 500;
 }
 
 nav a.router-link-exact-active {
-  color: #e1e1e1;
-  border-bottom: 2px solid #e1e1e1;
+  color: #FFEFA3;
+  border-bottom: 2px solid #FFEFA3;
 }
 
 .content {
@@ -108,7 +110,7 @@ nav a.router-link-exact-active {
 
 .footer {
   background-color: #3A0E60;
-  color: #e1e1e1;
+  color: #e0e0e0;
   text-align: center;
   padding: 1.5rem;
   font-size: 0.9rem;

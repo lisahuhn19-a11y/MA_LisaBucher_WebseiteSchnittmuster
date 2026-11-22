@@ -16,6 +16,16 @@ const schnittmuster = [
     ],
     bild: langarmshirtFoto1,
     route: '/langarmshirt'
+  },
+  {
+    name: 'T-Shirt',
+    merkmale: [
+      {icon: massstab, text: 'massgeschneidert'},
+      {icon: stern, text: 'anfängerfreundlich'},
+      {icon: stoffrolle, text: 'Jersey'}
+    ],
+    bild: langarmshirtFoto1,
+    route: '/tshirt'
   }
 ]
 </script>
