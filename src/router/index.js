@@ -18,6 +18,7 @@ import DatenschutzView from '@/views/DatenschutzView.vue'
 import ImpressumView from '@/views/ImpressumView.vue'
 import MessenFinalView from '@/views/MessenFinalView.vue'
 import AlteVersionenView from '@/views/AlteVersionenView.vue'
+import ShortsView from '@/views/ShortsView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -38,8 +39,8 @@ const router = createRouter({
       component: AlteVersionenView
     },
     {
-        path: '/gallerie',
-        name: 'gallerie',
+        path: '/blog',
+        name: 'blog',
         component: GallerieView
     },
     {
@@ -56,6 +57,11 @@ const router = createRouter({
       path: '/tshirt',
       name: 'tshirt',
       component: TShirtView
+    },
+    {
+      path: '/shorts',
+      name: 'shorts',
+      component: ShortsView
     },
     {
       path: '/messen',

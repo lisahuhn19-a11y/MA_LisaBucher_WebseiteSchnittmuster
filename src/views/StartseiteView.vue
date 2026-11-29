@@ -16,18 +16,17 @@ onMounted(() => {
 
 <template>
   <div>
-    <div>
+    <div class="startseite-kopf">
       <img :src="logo" alt="Logo" class="startseite-logo"/>
+      <h2 class="startseite-slogan">damit dein massgeschneidertes Kleidungsstück nur noch einen Katzensprung entfernt ist...</h2>
     </div>
-    
-    <h2>damit dein massgeschneidertes Kleidungsstück nur noch einen Katzensprung entfernt ist...</h2>
     
     <p>Nähe deine eigenen, massgeschneiderten Kleidungsstücke mithilfe meiner Webseite</p>
     <div class="heading">
       <h2>Wie funktioniert es?</h2>      
     </div>
     
-    <p>1. <RouterLink to="/messen2">Erfasse deine Masse</RouterLink> -> 2. <RouterLink to="/schnittmuster">Suche dein Schnittmuster aus</RouterLink> -> 3. <RouterLink to="/langarmshirt">lade das PDF herunter und drucke es aus</RouterLink> -> 4. bereit zum nähen</p>
+    <p>1. <RouterLink to="/messenfinal">Erfasse deine Masse</RouterLink> -> 2. <RouterLink to="/schnittmuster">Suche dein Schnittmuster aus</RouterLink> -> 3. lade das PDF herunter und drucke es aus -> 4. bereit zum nähen</p>
 
     <div v-if="!currentUser">
       <p>Registriere dich <RouterLink to="/registrieren">hier</RouterLink>, um deine Masse zu speichern.</p>
@@ -38,22 +37,46 @@ onMounted(() => {
       <summary>Warum braucht es so viele Masse?</summary>
       <p>Damit es sich lohnt ein massgeschneidertes Kleidungsstück zu nähen, muss es auch genau passen 
         und darum braucht es all diese Masse. Falls du nur ein bestimmtes Kleidungsstück wie z.B. einen 
-        Rock nähen willst, kannst du das oben anklicken und dann erscheinen nur die für dieses Kleidungsstück 
+        Rock nähen willst, kannst du das auf der Seite <RouterLink to="/messenfinal">Masse nehmen</RouterLink>
+        oben auswählen und dann erscheinen nur die für dieses Kleidungsstück
         relevanten Masse.</p>
     </details>
     <details>
       <summary>Warum MiauMass? Sind das Schnittmuster für Katzen?</summary>
       <p>Nein, es sind Damenschnittmuster. Der Name "MiauMass" entstand, weil meine Katze mehr Zeit im Nähzimmer verbringt als ich.</p>
     </details>
+    <details>
+      <summary>Wo werden meine Masse gespeichert?</summary>
+      <p>Deine Masse werden von Firebase auf dem Server in Zürich gespeichert. Weitere Infos findest du <RouterLink to="/datenschutz">hier</RouterLink>.</p>
+    </details>
+    <details>
+      <summary>Kostet das etwas?</summary>
+      <p>Nein, alle Schnittmuster können kostenlos angepasst und heruntergeladen werden.</p>
+    </details>
+    <details>
+      <summary>Brauche ich Vorkenntnisse im Nähen?</summary>
+      <p>Die Schnittmuster sind keine Anleitung zum Nähen lernen, jedoch ist bei jedem Schnittmuster zu sehen welcher Schwierigkeitsgrad es hat.</p>
+    </details>
 
   </div>
 </template>
 
 <style>
+.startseite-kopf {
+  margin: 20px 0 60px;         /* mehr Luft vor dem nächsten Abschnitt */
+}
+
 .startseite-logo {
-  width: 500px;
+  width: 650px;
+  max-width: 100%;             /* auf schmalen Bildschirmen nicht breiter als der Platz */
   height: auto;
   margin-left: 0px;
+  margin-bottom: 30px;         /* Abstand zwischen Logo und Slogan */
+}
+
+.startseite-slogan {
+  font-size: 34px;
+  line-height: 1.3;
 }
 
 .logo {

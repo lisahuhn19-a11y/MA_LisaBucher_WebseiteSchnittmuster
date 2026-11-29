@@ -5,7 +5,7 @@
 
 <template>
   <div>
-    <h1>Gallerie</h1>
-    <p>Hier findest du die Kreationen anderer Nutzer oder kannst deine eigenen Fotos hochladen</p>
+    <h1>Blog</h1>
+    <p>Hier findest du Einblicke in meine kreativen Projekte.</p>
   </div>
 </template>
