@@ -1,12 +1,9 @@
 <!-- Seite für TShirt -->
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { auth, db } from '@/firebase'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
-import { onAuthStateChanged } from 'firebase/auth'
-import {jsPDF} from 'jspdf'
-import 'svg2pdf.js'
-import logoGross from '@/assets/Logos/MMLogoMiauMass.svg'
+import { ref, computed } from 'vue'
+import { useSchnittmuster } from '@/composables/useSchnittmuster'
+import { bezierLaenge, drehe, pfadPunkte, rahmenVon } from '@/utils/geometrie'
+import { teilDeko, erstellePDF } from '@/utils/pdfExport'
 import logoKleinRaw from '@/assets/Logos/MLogoMiauMass.svg?raw'
 import foto1 from '@/assets/FotosLangarmshirt/LangarmshirtFoto1.jpg'
 import foto2 from '@/assets/FotosLangarmshirt/LangarmshirtFoto2.jpg'
@@ -16,22 +13,6 @@ import zeichnung from '@/assets/FotosLangarmshirt/LangarmshirtZeichnung.png'
 import modelllaengeBild from '@/assets/IconsAlleSchnittmuster/Modelllaenge.svg'
 
 const logoKleinInhalt = logoKleinRaw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
-
-const getVal = (id) => {
-  const item = measurements.value.find(m => m.id === id)
-  if (item) {
-    if (item.value === null || item.value === '') {
-      return item.default
-    }
-    return Number(item.value) || 0
-  }
-  const constructionItem = measurementsConstruction.value.find(m => m.id === id)
-  if (constructionItem) {
-    return Number(constructionItem.value) || 0
-  }
-  const calcItem = measurementsCalc.value.find(m => m.id === id)
-  return calcItem ? Number(calcItem.value) || 0 : 0
-}
 
 // gemessene Masse aus Datenbank oder sonst Standartwert
 const measurements = ref([
@@ -77,10 +58,10 @@ const measurementsCalc = computed(() => [
   {id: 'OaW', value: getVal('OaU')}
 ])
 
+const { getVal, statusMessage, firstName, saveToFirebase } = useSchnittmuster(measurements, measurementsConstruction, measurementsCalc)
+
 const modelllaenge = computed(() => measurements.value.find(m => m.id === 'MoL'))
 const andereMasse = computed(() => measurements.value.filter(m => m.id !== 'MoL'))
-
-const statusMessage = ref('')
 
 //Ärmelpunkt (Äp)
 const aepPunkt = () => {
@@ -104,27 +85,6 @@ const armlochOben = (Sx, Sy) => {
   const aep = aepPunkt()
   const t = (aep.y - Sy)/3
   return `C ${aep.x} ${aep.y - t}, ${Sx - t*Math.sin(w)} ${Sy + t*Math.cos(w)}, ${Sx} ${Sy}`
-}
-
-//Punkt auf einer kubischen Kurve bei t (0 bis 1)
-const bezierPunkt = (p0, p1, p2, p3, t) => {
-  const u = 1 - t
-  return {
-    x: u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x,
-    y: u*u*u*p0.y + 3*u*u*t*p1.y + 3*u*t*t*p2.y + t*t*t*p3.y
-  }
-}
-
-//Länge einer Kurve
-const bezierLaenge = (p0, p1, p2, p3) => {
-  let laenge = 0
-  let vorher = p0
-  for (let i = 1; i <= 100; i++) {
-    const p = bezierPunkt(p0, p1, p2, p3, i/100)
-    laenge += Math.sqrt((p.x-vorher.x)**2 + (p.y-vorher.y)**2)
-    vorher = p
-  }
-  return laenge
 }
 
 // SVG's für die einzelnen Schnittteile
@@ -280,108 +240,6 @@ const aermel = computed(() => {
 
 })
 
-const loadSizesFromFirebase = async (uid) => {
-  try {
-    statusMessage.value = 'Lade Daten...'
-    const docRef = doc(db, 'userMeasurements', uid)
-    const docSnap = await getDoc(docRef)
-
-    if (docSnap.exists()) {
-      const data = docSnap.data()
-      measurements.value.forEach(item => {
-        if (data[item.id] !== undefined) {
-          item.value = data[item.id]
-        }
-      })
-      statusMessage.value = 'Daten erfolgreich geladen'
-    } else {
-      statusMessage.value = 'Keine Daten in Firebase vorhanden'
-    }
-  } catch (e) {
-    console.error(e)
-    statusMessage.value = 'Fehler beim Laden'
-  }
-}
-
-const saveToFirebase = async () => {
-  if (!currentUser.value) {
-    statusMessage.value = 'Bitte melde dich an, um deine Masse zu speichern.'
-    return
-  }
-
-  try {
-    statusMessage.value = 'Speichere...'
-    const docRef = doc(db, 'userMeasurements', currentUser.value.uid)
-
-    const dataToSave = {}
-    measurements.value.forEach(item => {
-      // Leere Felder nicht speichern, sonst würden Masse aus Messen 1-3 gelöscht
-      if (item.value !== null && item.value !== '') {
-        dataToSave[item.id] = item.value
-      }
-    })
-
-    // merge: andere Masse aus Messen 1-3 bleiben erhalten
-    await setDoc(docRef, dataToSave, { merge: true })
-    statusMessage.value = 'Gespeichert!'
-  } catch (e) {
-    console.error(e)
-    statusMessage.value = 'Fehler beim Speichern'
-  }
-}
-
-const currentUser = ref(null)
-let stopAuthListener = null
-
-onMounted(() => {
-  // Erst laden, wenn Firebase weiss, wer eingeloggt ist
-  stopAuthListener = onAuthStateChanged(auth, (user) => {
-    currentUser.value = user
-    if (user) {
-      loadSizesFromFirebase(user.uid)
-    } else {
-      statusMessage.value = 'Du bist nicht angemeldet. Es werden Standardmasse verwendet.'
-    }
-  })
-})
-
-onUnmounted(() => {
-  if (stopAuthListener) stopAuthListener()
-})
-
-const firstName = computed(() => {
-  if (!currentUser.value || !currentUser.value.displayName) return 'Miau'
-  return currentUser.value.displayName.split(' ')[0]
-})
-
-const svgDimensions = computed(() => {
-  const p6x = getVal('BrW') / 4 || 10
-  const p8x = (getVal('HlB') + 0.5) + getVal('SuNL') * Math.cos((getVal('SuWi') * Math.PI) / 180)
-  const p14x = p8x + Math.cos((getVal('SuWi') * Math.PI) / 180) * getVal('ArLk')
-  const p3y = getVal('MoL') || 50
-  const p10hy = 0 - 1.5 * Math.cos((getVal('SuWi') * Math.PI) / 180)
-
-  const puffer = 20
-
-  const xVorder = puffer
-  const xHinter = xVorder + p6x + puffer
-  const xAermel = xHinter + p6x + puffer
-
-  const yPos = puffer *4
-  
-  const width = puffer + p6x + p6x + Math.abs(p14x - p8x)
-  const height = Math.abs(p3y - p10hy) + puffer
-
-  return {
-    width: Math.max(Math.round(width), 200),
-    height: Math.max(Math.round(height), 200),
-    xVorder: Math.round(xVorder),
-    xHinter: Math.round(xHinter),
-    xAermel: Math.round(xAermel),
-    yPos: Math.round(yPos)
-  }
-})
-
 //Ärmelmitte P8 → P14 (Bruchkante vom Ärmel), gleiche Formeln wie beim Ärmel
 const aermelMitte = computed(() => {
   const w = getVal('SuWi+')
@@ -396,35 +254,6 @@ const aermelMitte = computed(() => {
 
 //Drehung vom Ärmel in Grad, damit die Ärmelmitte senkrecht steht
 const aermelDrehung = computed(() => 90 - aermelMitte.value.winkel*180/Math.PI)
-
-//Punkt um (0,0) drehen (Winkel in Grad, gleich wie rotate() im SVG)
-const drehe = (p, grad) => {
-  const w = grad*Math.PI/180
-  return { x: p.x*Math.cos(w) - p.y*Math.sin(w), y: p.x*Math.sin(w) + p.y*Math.cos(w) }
-}
-
-//alle Punkte aus einem Pfad (M, L, C, Q und Z haben nur x/y-Paare)
-const pfadPunkte = (d) => {
-  const zahlen = d.match(/-?(\d*\.)?\d+(e[-+]?\d+)?|NaN|-?Infinity/gi) || []
-  const punkte = []
-  for (let i = 0; i + 1 < zahlen.length; i += 2) {
-    const x = Number(zahlen[i])
-    const y = Number(zahlen[i+1])
-    if (Number.isFinite(x) && Number.isFinite(y)) punkte.push({x, y})
-  }
-  return punkte
-}
-
-//Rechteck um alle Punkte (mit Kontrollpunkten, darum eher etwas zu gross)
-const rahmenVon = (punkte) => {
-  if (punkte.length === 0) return { minX: 0, minY: 0, maxX: 0, maxY: 0 }
-  return {
-    minX: Math.min(...punkte.map(p => p.x)),
-    minY: Math.min(...punkte.map(p => p.y)),
-    maxX: Math.max(...punkte.map(p => p.x)),
-    maxY: Math.max(...punkte.map(p => p.y))
-  }
-}
 
 //Anordnung der Teile im PDF (in cm), oben links beginnend
 const exportLayout = computed(() => {
@@ -458,35 +287,30 @@ const exportLayout = computed(() => {
   }
 })
 
-//Fadenlauf: senkrechter Doppelpfeil
-const fadenlaufPfad = (x, y1, y2) =>
-  `M ${x} ${y1} L ${x} ${y2} M ${x-0.4} ${y1+0.8} L ${x} ${y1} L ${x+0.4} ${y1+0.8} M ${x-0.4} ${y2-0.8} L ${x} ${y2} L ${x+0.4} ${y2-0.8}`
+//Anordnung der Teile in der Vorschau (in cm): gleich wie im PDF, aber alle Teile oben bündig
+const vorschauLayout = computed(() => {
+  const abstand = 3 //zwischen den Teilen
+  const rand = 2    //zum Rand der Vorschau
 
-//Bruchkante: Linie neben der Kante mit zwei Pfeilen zur Kante
-//richtung: 1 = Teil liegt rechts von der Kante, -1 = Teil liegt links
-const bruchPfad = (x, y1, y2, richtung) => {
-  const a = x + 2*richtung
-  const s = 0.6*richtung
-  return `M ${x} ${y1} L ${a} ${y1} L ${a} ${y2} L ${x} ${y2} M ${x+s} ${y1-0.3} L ${x} ${y1} L ${x+s} ${y1+0.3} M ${x+s} ${y2-0.3} L ${x} ${y2} L ${x+s} ${y2+0.3}`
-}
+  const rV = exportLayout.value.vorder.rahmen
+  const rH = exportLayout.value.hinter.rahmen
+  const rA = exportLayout.value.aermel.rahmen
+
+  const vorder = { x: rand - rV.minX, y: rand - rV.minY }
+  const hinter = { x: vorder.x + rV.maxX + abstand - rH.minX, y: rand - rH.minY }
+  const aermelTeil = { x: hinter.x + rH.maxX + abstand - rA.minX, y: rand - rA.minY }
+
+  return {
+    vorder,
+    hinter,
+    aermel: aermelTeil,
+    breite: aermelTeil.x + rA.maxX + rand,
+    hoehe: Math.max(rV.maxY - rV.minY, rH.maxY - rH.minY, rA.maxY - rA.minY) + 2*rand
+  }
+})
 
 //Position von Logo, Beschriftung, Fadenlauf und Bruchkante auf den Teilen (in cm, im Teil)
 const exportDeko = computed(() => {
-  const teilDeko = (rahmen, textX, bruchX, bruchOben, bruchUnten, richtung) => {
-    const hoehe = rahmen.maxY - rahmen.minY
-    const textY = rahmen.minY + hoehe*0.22
-    const bruchL = bruchUnten - bruchOben
-    return {
-      logo: `translate(${textX - 1}, ${textY - 3.6}) scale(${2/33})`,
-      textX,
-      textY,
-      fadenlauf: fadenlaufPfad(textX, rahmen.minY + hoehe*0.45, rahmen.minY + hoehe*0.85),
-      bruch: bruchPfad(bruchX, bruchOben + bruchL*0.15, bruchUnten - bruchL*0.15, richtung),
-      bruchTextX: bruchX + 2.9*richtung,
-      bruchTextY: (bruchOben + bruchUnten)/2
-    }
-  }
-
   const rV = exportLayout.value.vorder.rahmen
   const rH = exportLayout.value.hinter.rahmen
   const rA = exportLayout.value.aermel.rahmen
@@ -502,177 +326,12 @@ const exportDeko = computed(() => {
   }
 })
 
-//SVG-Datei als PNG laden (das grosse Logo enthält ein Bild, so wird es zuverlässig ins PDF übernommen)
-const svgAlsPng = (url, breitePx) => new Promise((resolve, reject) => {
-  const img = new Image()
-  img.onload = () => {
-    const canvas = document.createElement('canvas')
-    canvas.width = breitePx
-    canvas.height = Math.round(breitePx * img.height / img.width)
-    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
-    resolve({ daten: canvas.toDataURL('image/png'), verhaeltnis: canvas.height / canvas.width })
-  }
-  img.onerror = reject
-  img.src = url
+const downloadA4PDF = () => erstellePDF({
+  layout: exportLayout.value,
+  titel: `T-Shirt für ${firstName.value}`,
+  dateiName: 'schnittmusterT-Shirt.pdf',
+  zuschnitt: ['Vorderteil - 1x im Stoffbruch', 'Rückenteil - 1x im Stoffbruch', 'Ärmel - 2x im Stoffbruch']
 })
-
-const downloadA4PDF = async () => {
-  const svgElement = document.querySelector('.pattern-svg-export')
-  if (!svgElement) return
-
-  const pdf = new jsPDF({
-    orientation: 'portrait',
-    unit: 'mm',
-    format: 'a4'
-  })
-
-  const rand = 10       //Rand auf dem Blatt
-  const a4Width = 190   //Ausschnitt pro Seite
-  const a4Height = 277
-  const layout = exportLayout.value
-  const ganzerBogen = `0 0 ${layout.totalW} ${layout.totalH}`
-
-  const spalten = Math.ceil(layout.totalW / a4Width)
-  const reihen = Math.ceil(layout.totalH / a4Height)
-  const seitenName = (spalte, reihe) => String.fromCharCode(65 + spalte) + (reihe + 1)
-
-  //Seite nur drucken, wenn der Rahmen von einem Teil darauf liegt (A1 immer wegen Kontrollquadrat)
-  //Die Rahmen sind Rechtecke, darum liegt jedes Teil auf lückenlos zusammenhängenden Seiten
-  const seiteNoetig = (spalte, reihe) => {
-    if (spalte === 0 && reihe === 0) return true
-    const x0 = spalte*a4Width
-    const y0 = reihe*a4Height
-    return layout.rahmenMm.some(r => r.minX < x0 + a4Width && r.maxX > x0 && r.minY < y0 + a4Height && r.maxY > y0)
-  }
-
-  // ---------- Titelseite ----------
-  try {
-    const logo = await svgAlsPng(logoGross, 600)
-    const logoBreite = 50
-    pdf.addImage(logo.daten, 'PNG', (210 - logoBreite)/2, 15, logoBreite, logoBreite*logo.verhaeltnis)
-  } catch (e) {
-    console.error('Logo konnte nicht geladen werden', e)
-  }
-
-  pdf.setTextColor(0)
-  pdf.setFont('helvetica', 'bold')
-  pdf.setFontSize(24)
-  pdf.text(`T-Shirt für ${firstName.value}`, 105, 58, { align: 'center' })
-  pdf.setFont('helvetica', 'normal')
-  pdf.setFontSize(14)
-  pdf.text('by MiauMass', 105, 66, { align: 'center' })
-
-  pdf.setFontSize(10)
-  const hinweise = [
-    '- In tatsächlicher Grösse (100 %) drucken, nicht "An Seite anpassen". Mit dem Kontrollquadrat auf Seite A1 prüfen.',
-    '- Die Kreuze markieren die Ecken jeder Seite. Seiten nach dem Klebeplan so aneinanderlegen, dass die Kreuze genau aufeinanderpassen, und zusammenkleben.',
-    '- Die Schnittteile enthalten noch keine Nahtzugabe.'
-  ]
-  let textY = 78
-  hinweise.forEach(h => {
-    const zeilen = pdf.splitTextToSize(h, 170)
-    pdf.text(zeilen, 20, textY)
-    textY += zeilen.length * 5
-  })
-
-  //Klebeplan: verkleinerter Bogen mit Seitenraster
-  pdf.setFont('helvetica', 'bold')
-  pdf.setFontSize(12)
-  pdf.text('Klebeplan', 20, textY + 5)
-  const planY = textY + 9
-  const massstab = Math.min(170 / (spalten*a4Width), 120 / (reihen*a4Height))
-  const planX = (210 - spalten*a4Width*massstab) / 2
-
-  svgElement.setAttribute('viewBox', ganzerBogen)
-  await pdf.svg(svgElement, {
-    x: planX,
-    y: planY,
-    width: layout.totalW*massstab,
-    height: layout.totalH*massstab
-  })
-
-  pdf.setDrawColor(0)
-  pdf.setLineWidth(0.2)
-  pdf.setTextColor(0)
-  pdf.setFont('helvetica', 'normal')
-  pdf.setFontSize(8)
-  for (let reihe = 0; reihe < reihen; reihe++) {
-    for (let spalte = 0; spalte < spalten; spalte++) {
-      const x = planX + spalte*a4Width*massstab
-      const y = planY + reihe*a4Height*massstab
-      if (seiteNoetig(spalte, reihe)) {
-        pdf.setLineDashPattern([], 0)
-        pdf.rect(x, y, a4Width*massstab, a4Height*massstab)
-        pdf.text(seitenName(spalte, reihe), x + 1, y + 3.5)
-      } else {
-        //weggelassene Seite gestrichelt
-        pdf.setLineDashPattern([1, 1], 0)
-        pdf.rect(x, y, a4Width*massstab, a4Height*massstab)
-      }
-    }
-  }
-  pdf.setLineDashPattern([], 0)
-
-  //Zuschnitt
-  let zuschnittY = planY + reihen*a4Height*massstab + 10
-  pdf.setFont('helvetica', 'bold')
-  pdf.setFontSize(12)
-  pdf.text('Zuschnitt', 20, zuschnittY)
-  pdf.setFont('helvetica', 'normal')
-  pdf.setFontSize(10)
-  ;['Vorderteil - 1x im Stoffbruch', 'Rückenteil - 1x im Stoffbruch', 'Ärmel - 2x im Stoffbruch'].forEach(zeile => {
-    zuschnittY += 5.5
-    pdf.text(zeile, 20, zuschnittY)
-  })
-
-  // ---------- Schnittseiten ----------
-  for (let reihe = 0; reihe < reihen; reihe++) {
-    for (let spalte = 0; spalte < spalten; spalte++) {
-      if (!seiteNoetig(spalte, reihe)) continue
-      pdf.addPage('a4', 'portrait')
-
-      svgElement.setAttribute('viewBox', `${spalte*a4Width} ${reihe*a4Height} ${a4Width} ${a4Height}`)
-
-      await pdf.svg(svgElement, {
-        x: rand,
-        y: rand,
-        width: a4Width,
-        height: a4Height
-      })
-
-      //Klebemarken: Mitte vom Kreuz genau auf den Ecken vom Ausschnitt
-      pdf.setDrawColor(0)
-      pdf.setLineWidth(0.2)
-      const ecken = [[rand, rand], [rand + a4Width, rand], [rand, rand + a4Height], [rand + a4Width, rand + a4Height]]
-      ecken.forEach(([x, y]) => {
-        pdf.line(x - 5, y, x + 5, y)
-        pdf.line(x, y - 5, x, y + 5)
-      })
-
-      //Seitenname klein unten rechts im Rand
-      pdf.setTextColor(0)
-      pdf.setFont('helvetica', 'normal')
-      pdf.setFontSize(9)
-      pdf.text(seitenName(spalte, reihe), rand + a4Width - 8, rand + a4Height + 6, { align: 'right' })
-
-      //Kontrollquadrat 10 x 10 cm auf A1
-      if (spalte === 0 && reihe === 0) {
-        pdf.setLineWidth(0.3)
-        pdf.rect(rand + 10, rand + 10, 100, 100)
-        pdf.setFontSize(12)
-        pdf.text('Kontrollquadrat', rand + 60, rand + 55, { align: 'center' })
-        pdf.text('10 x 10 cm', rand + 60, rand + 62, { align: 'center' })
-        pdf.setFontSize(8)
-        pdf.text('Wenn das Quadrat nicht genau 10 cm misst, wurde beim Drucken skaliert.', rand + 60, rand + 70, { align: 'center', maxWidth: 90 })
-      }
-    }
-  }
-
-  svgElement.setAttribute('viewBox', ganzerBogen)
-  pdf.save('schnittmusterT-Shirt.pdf')
-}
-
-
 </script>
 
 
@@ -717,45 +376,25 @@ const downloadA4PDF = async () => {
         <h2>Schnittmuster</h2>
 
         <!-- Für die sichtbare Vorschau -->
-        <svg :viewBox="'0 0 ' + svgDimensions.width + ' ' + svgDimensions.height" class="pattern-svg">          <!-- Weisser Hintergrund für das SVG -->
-    
+        <svg :viewBox="'0 0 ' + vorschauLayout.breite + ' ' + vorschauLayout.hoehe" class="pattern-svg">
+          <!-- Weisser Hintergrund für das SVG -->
           <rect width="100%" height="100%" fill="white" />
 
-          <defs>
-            <clipPath id="clip-vorder">
-              <path :d="vorderTeil" />
-            </clipPath>
-            <clipPath id="clip-hinter">
-              <path :d="hinterTeil" />
-            </clipPath>
-            <clipPath id="clip-aermel">
-              <path :d="aermel" />
-            </clipPath>
-          </defs>
           <!-- SVG's für Schnittteile -->
-          <g :transform="`translate(${svgDimensions.xVorder}, ${svgDimensions.yPos})`">
-            <g clip-path="url(#clip-vorder)" stroke="black" stroke-width="0.3" opacity="0.4">
-              <line v-for="i in 50" :key="'v'+i" :x1="-100 + i*15" y1="-50" :x2="i*15" y2="300" />
-            </g>
+          <g :transform="`translate(${vorschauLayout.vorder.x}, ${vorschauLayout.vorder.y})`">
             <path :d="vorderTeil" stroke="#4f46e5" stroke-width="0.5" fill="none" />
-            <text x="10" y="20" font-size="11" fill="#4f46e5">Vorderteil</text>
+            <text :x="exportDeko.vorder.textX" :y="exportDeko.vorder.textY" text-anchor="middle" font-size="2.5" fill="#4f46e5">Vorderteil</text>
           </g>
 
-          <g :transform="`translate(${svgDimensions.xHinter}, ${svgDimensions.yPos})`">
-            <g clip-path="url(#clip-hinter)" stroke="black" stroke-width="0.3" opacity="0.3">
-              <line v-for="i in 50" :key="'h1'+i" :x1="-100 + i*15" y1="-50" :x2="i*15 - 50" y2="300" />
-              <line v-for="i in 50" :key="'h2'+i" :x1="-100 + i*15" y1="300" :x2="i*15 - 50" y2="-50" />
-            </g>
+          <g :transform="`translate(${vorschauLayout.hinter.x}, ${vorschauLayout.hinter.y})`">
             <path :d="hinterTeil" fill="none" stroke="#10b981" stroke-width="0.5" />
-            <text x="10" y="20" font-size="11" fill="#10b981">Rückenteil</text>
+            <text :x="exportDeko.hinter.textX" :y="exportDeko.hinter.textY" text-anchor="middle" font-size="2.5" fill="#10b981">Rückenteil</text>
           </g>
 
-          <g :transform="`translate(${svgDimensions.xAermel}, ${svgDimensions.yPos}) rotate(${aermelDrehung})`">
-            <g clip-path="url(#clip-aermel)" stroke="black" stroke-width="0.3" opacity="0.3">
-              <line v-for="i in 50" :key="'a'+i" :x1="i*10" y1="-50" :x2="i*10" y2="300" />
-            </g>
-            <path :d="aermel" fill="none" stroke="#676767" stroke-width="0.5" />
-            <text x="10" y="20" font-size="11" fill="#676767">Ärmel</text>
+          <g :transform="`translate(${vorschauLayout.aermel.x}, ${vorschauLayout.aermel.y})`">
+            <!-- nur der Ärmel selbst wird gedreht, Beschriftung bleibt waagrecht -->
+            <path :d="aermel" :transform="`rotate(${aermelDrehung})`" fill="none" stroke="#676767" stroke-width="0.5" />
+            <text :x="exportDeko.aermel.textX" :y="exportDeko.aermel.textY" text-anchor="middle" font-size="2.5" fill="#676767">Ärmel</text>
           </g>
         </svg>
 
