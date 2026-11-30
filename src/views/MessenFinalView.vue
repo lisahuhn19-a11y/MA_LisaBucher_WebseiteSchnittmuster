@@ -82,6 +82,8 @@ const activeMeasurement = computed(() => {
                 Halswirbel ertastest du, indem du den Kopf leicht nach vorne neigst. Der Knochen, der 
                 jetzt am stärksten im Nacken hervorsteht ist dein 7. Halswirbel.</li>
         </ul>
+        <h2>Video Anleitung</h2>
+        <p><a href="https://www.youtube.com/watch?v=8p2855tcmUc" target="_blank">Hier</a> findest du ein YouTube Video zum Körper vermessen.</p>
 
         <div class="controls">
             <div class="form-group mode-selection">
