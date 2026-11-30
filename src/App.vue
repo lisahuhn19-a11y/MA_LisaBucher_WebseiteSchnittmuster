@@ -127,4 +127,12 @@ nav a.router-link-exact-active {
 .footer p {
   margin: 0.2rem 0;
 }
+
+.footer a {
+  color: #FFDA24
+}
+
+.footer a:hover {
+  color: #FFEFA3
+}
 </style>
