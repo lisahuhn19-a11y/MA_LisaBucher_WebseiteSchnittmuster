@@ -2,7 +2,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import StartseiteView from '../views/StartseiteView.vue'
 import UeberMichView from '../views/UeberMichView.vue'
-import GallerieView from '@/views/GallerieView.vue'
+//import GallerieView from '@/views/GallerieView.vue'
 import SchnittmusterView from '@/views/SchnittmusterView.vue'
 import LangarmshirtView from '@/views/LangarmshirtView.vue'
 import TShirtView from '@/views/TShirtView.vue'
@@ -19,6 +19,7 @@ import ImpressumView from '@/views/ImpressumView.vue'
 import MessenFinalView from '@/views/MessenFinalView.vue'
 import AlteVersionenView from '@/views/AlteVersionenView.vue'
 import ShortsView from '@/views/ShortsView.vue'
+import BlogView from '@/views/BlogView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -41,7 +42,7 @@ const router = createRouter({
     {
         path: '/blog',
         name: 'blog',
-        component: GallerieView
+        component: BlogView
     },
     {
       path: '/schnittmuster',

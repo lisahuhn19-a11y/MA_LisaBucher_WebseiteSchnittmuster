@@ -24,6 +24,7 @@ import logo from './assets/Logos/MLogoMiauMass.svg'
           <RouterLink to="/messen3">Messen 3</RouterLink>-->
           <RouterLink to="/messenfinal">Masse nehmen</RouterLink>
           <!--<RouterLink to="/gallerie">Gallerie</RouterLink> -->
+          <RouterLink to="/blog">Blog</RouterLink>
           <RouterLink to="/ueber-mich">Über mich</RouterLink>
           <!--<RouterLink to="/login">Login</RouterLink> -->
           <RouterLink to="/profil">Profil</RouterLink>

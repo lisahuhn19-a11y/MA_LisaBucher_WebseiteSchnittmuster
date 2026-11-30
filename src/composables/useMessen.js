@@ -26,9 +26,9 @@ export function useMessen(measurements) {
 
     const clothes = ref([
         {id: 'rock', name: 'Rock'},
-        {id: 'top', name: 'Top'},
+        {id: 'top', name: 'T-Shirt'},
         {id: 'hose', name: 'Hose'},
-        {id: 'shirt', name: 'Shirt'}
+        {id: 'shirt', name: 'Langarmshirt'}
     ])
 
     const selectedCloth = ref('rock')

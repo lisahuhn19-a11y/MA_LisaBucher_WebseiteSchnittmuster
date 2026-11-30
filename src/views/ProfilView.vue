@@ -1,8 +1,10 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { auth } from '@/firebase'
 import { onAuthStateChanged, signOut, sendEmailVerification } from 'firebase/auth'
 import { useRouter } from 'vue-router'
+import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { auth, db, storage } from '@/firebase'
 
 const router = useRouter()
 const currentUser = ref(null)
@@ -10,6 +12,18 @@ const isLoading = ref(true)
 const isEmailVerified = ref(false)
 const isSendingEmail = ref(false)
 const emailMessage = ref('')
+
+const ADMIN_UID = 'jvcxLsj5KfcSROOPYWltdubyusa2'
+const istAdmin = ref(false)
+
+const postTitle = ref('')
+const postText = ref('')
+const postDate = ref('')
+
+const postFile = ref(null)
+const fileInput = ref(null)
+const isSaving = ref(false)
+const postMessage = ref('')
 
 const firstName = computed(() => {
   if (!currentUser.value || !currentUser.value.displayName) return ''
@@ -24,9 +38,49 @@ onMounted(() => {
       isEmailVerified.value = user.emailVerified
     }
     currentUser.value = user
+    istAdmin.value = user?.uid === ADMIN_UID
     isLoading.value = false
   })
 })
+
+const onFileChange = (event) => {
+  postFile.value = event.target.files[0]
+}
+
+const createPost = async () => {
+  if (!postTitle.value || !postText.value || !postDate.value || !postFile.value) {
+    postMessage.value = 'Bitte Titel, Text, Datum und Foto ausfüllen.'
+    return
+  }
+
+  isSaving.value = true
+  postMessage.value = ''
+
+  try {
+    const fileName = Date.now() + '_' + postFile.value.name
+    const imageRef = storageRef(storage, 'posts/' + fileName)
+    await uploadBytes(imageRef, postFile.value)
+    const imageUrl = await getDownloadURL(imageRef)
+    await addDoc(collection(db, 'posts'), {
+      titel: postTitle.value,
+      text: postText.value,
+      datum: new Date(postDate.value),   
+      bildUrl: imageUrl,                
+      bildPfad: 'posts/' + fileName,  
+      erstelltAm: serverTimestamp() 
+    })
+    postText.value = ''
+    postDate.value = ''
+    postFile.value = ''
+    if (fileInput.value) fileInput.value.value = ''
+    postMessage.value = 'Beitrag wurde veröffentlicht!'
+  } catch (error) {
+    console.error('Fehler beim Veröffentlichen: ', error)
+    postMessage.value = 'Fehler beim Veröffentlichen. Schau in die Konsole (F12).'
+  } finally {
+    isSaving.value = false
+  }
+}
 
 const resendVerificationEmail = async () => {
   // Verhindert mehrfaches Klicken, solange die E-Mail gesendet wird
@@ -92,11 +146,53 @@ const logout = async () => {
         </div>
         <p v-if="emailMessage">{{ emailMessage }}</p>
       </div>
+
       <h2>Dein Konto</h2>
       <p>Hier findest du alle deine Masse und hochgeladenen Fotos</p>
       <button @click="logout">Ausloggen</button>
     </div>
+
+  <div v-if="istAdmin">
+    <h2>Neuer Blog-Beitrag</h2>
+
+    <label for="post-title">Titel</label> <br>
+    <input id="post-title" type="text" v-model="postTitle" />
+    <br>
+
+    <label for="post-date">Datum</label> <br>
+    <input id="post-date" type="date" v-model="postDate" />
+    <br>
+    
+    <label for="post-text">Text</label> <br>
+    <textarea
+      id="post-text"
+      v-model="postText"
+      rows="5"
+      placeholder="Was ist dein neustes Projekt?"
+    ></textarea>
+    <br>
+
+    <label for="post-file">Foto</label> <br>
+    <input
+      id="post-file"
+      type="file"
+      accept="image/*"
+      ref="fileInput"
+      @change="onFileChange"
+    />
+    <br>
+
+    <button @click="createPost" :disabled="isSaving">
+      {{ isSaving ? 'Wird veröffentlicht...' : 'Veröffentlichen' }}
+    </button>
+
+    <p v-if="postMessage">{{ postMessage }}</p>
+
   </div>
+
+  </div>
+
+
 </template>
 <style scoped>
 .verify-hint {

@@ -17,19 +17,19 @@ const logoKleinInhalt = logoKleinRaw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(
 // gemessene Masse aus Datenbank oder sonst Standartwert
 const measurements = ref([
   { id: 'MoL', label: 'Modelllänge', value: null, default: 50, unit: 'cm' },
-  { id: 'KoeH', label: 'Körperhöhe', value: null, default: 168, unit: 'cm' },
+  //{ id: 'KoeH', label: 'Körperhöhe', value: null, default: 168, unit: 'cm' },
   { id: 'BrU',  label: 'Brustumfang', value: null, default: 88, unit: 'cm' },
-  { id: 'TaU',  label: 'Taillenumfang', value: null, default: 72, unit: 'cm' },
-  { id: 'HueU', label: 'Hüftumfang', value: null, default: 97, unit: 'cm' },
+  //{ id: 'TaU',  label: 'Taillenumfang', value: null, default: 72, unit: 'cm' },
+  //{ id: 'HueU', label: 'Hüftumfang', value: null, default: 97, unit: 'cm' },
   { id: 'AlT',  label: 'Armlochtiefe', value: null, default: 20.1, unit: 'cm' },
-  { id: 'HueT', label: 'Hüfttiefe', value: null, default: 21, unit: 'cm' },
-  { id: 'gBrT',  label: 'Brusttiefe', value: null, default: 28.1, unit: 'cm' },
+  //{ id: 'HueT', label: 'Hüfttiefe', value: null, default: 21, unit: 'cm' },
+  //{ id: 'gBrT',  label: 'Brusttiefe', value: null, default: 28.1, unit: 'cm' },
   { id: 'gArD',  label: 'Armdurchmesser', value: null, default: 9.3, unit: 'cm' },
-  { id: 'BrPA', label: 'Brustpunktabstand', value: null, default: 8.8, unit: 'cm' },
+  //{ id: 'BrPA', label: 'Brustpunktabstand', value: null, default: 8.8, unit: 'cm' },
   { id: 'SuB',  label: 'Schulterbreite', value: null, default: 12.2, unit: 'cm' },
   { id: 'SuWi', label: 'Schulterwinkel', value: null, default: 20, unit: '°' },
   { id: 'gRueL', label: 'Rückenlänge', value: null, default: 41.6, unit: 'cm' },
-  { id: 'gVL',   label: 'Vorderlänge', value: null, default: 45.3, unit: 'cm' },
+  //{ id: 'gVL',   label: 'Vorderlänge', value: null, default: 45.3, unit: 'cm' },
   //{ id: 'ArL',  label: 'Armlänge', value: null, default: 60, unit: 'cm' },
   { id: 'OaU',  label: 'Oberarmumfang', value: null, default: 28, unit: 'cm' },
   { id: 'HagU',  label: 'Handgelenkumfang', value: null, default: 15.8, unit: 'cm' },
@@ -39,10 +39,10 @@ const measurements = ref([
 // korrigierte Masse nach Messung
 const measurementsConstruction = computed(() => [
   {id: 'RueL', value: getVal('gRueL')},
-  {id: 'BrT', value: getVal('gBrT')-getVal('HlB')},
-  {id: 'VL', value: getVal('gVL')-getVal('HlB')},
+  //{id: 'BrT', value: getVal('gBrT')-getVal('HlB')},
+  //{id: 'VL', value: getVal('gVL')-getVal('HlB')},
   {id: 'ArD', value: getVal('gArD')},
-  {id: 'BrPa', value: getVal('BrPA')},
+  //{id: 'BrPa', value: getVal('BrPA')},
   {id: 'HgU', value: getVal('HagU')},
   {id: 'ArLk', value: 22}
 ])
