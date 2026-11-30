@@ -1,16 +1,16 @@
-<!-- Seite für TShirt -->
+<!-- Seite für Shorts -->
 <script setup>
 import { ref, computed } from 'vue'
 import { useSchnittmuster } from '@/composables/useSchnittmuster'
-import { bezierLaenge, drehe, pfadPunkte, rahmenVon } from '@/utils/geometrie'
+import { pfadPunkte, rahmenVon } from '@/utils/geometrie'
 import { teilDeko, erstellePDF } from '@/utils/pdfExport'
 import logoKleinRaw from '@/assets/Logos/MLogoMiauMass.svg?raw'
-import foto1 from '@/assets/FotosLangarmshirt/LangarmshirtFoto1.jpg'
-import foto2 from '@/assets/FotosLangarmshirt/LangarmshirtFoto2.jpg'
-import foto3 from '@/assets/FotosLangarmshirt/LangarmshirtFoto3.jpg'
-import foto4 from '@/assets/FotosLangarmshirt/LangarmshirtFoto4.jpg'
-import zeichnung from '@/assets/FotosLangarmshirt/LangarmshirtZeichnung.png'
-import modelllaengeBild from '@/assets/IconsAlleSchnittmuster/Modelllaenge.svg'
+import foto1 from '@/assets/FotosShorts/ShortsFotoProv.PNG'
+import foto2 from '@/assets/FotosShorts/ShortsFotoProv.PNG'
+import foto3 from '@/assets/FotosShorts/ShortsFotoProv.PNG'
+import foto4 from '@/assets/FotosShorts/ShortsFotoProv.PNG'
+import zeichnung from '@/assets/FotosShorts/ShortsZeichnung.png'
+import modelllaengeBild from '@/assets/FotosShorts/innereBeinnaht.PNG'
 
 const logoKleinInhalt = logoKleinRaw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
 
@@ -37,30 +37,6 @@ const { getVal, statusMessage, firstName, saveToFirebase } = useSchnittmuster(me
 const innereBeinnaht = computed(() => measurements.value.find(m => m.id === 'iBN'))
 const andereMasse = computed(() => measurements.value.filter(m => m.id !== 'iBN'))
 
-//Ärmelpunkt (Äp)
-const aepPunkt = () => {
-  const p7x = getVal('BrW')/4 - getVal('ArD+')/2
-  const p7y = getVal('AlT+')
-  return { x: p7x, y: p7y - (p7y - getVal('HlB')/3)/4 }
-}
-
-//untere Armlochkurve: P6 → ÄP (nur Rumpf)
-const armlochUnten = () => {
-  const p6x = getVal('BrW')/4
-  const p7y = getVal('AlT+')
-  const aep = aepPunkt()
-  const k = 0.55
-  return `C ${p6x - k*(p6x-aep.x)} ${p7y}, ${aep.x} ${aep.y + k*(p7y-aep.y)}, ${aep.x} ${aep.y}`
-}
-
-//obere Armlochkurve: ÄP → Schulterpunkt (Rumpf und Ärmel)
-const armlochOben = (Sx, Sy) => {
-  const w = getVal('SuWi+')
-  const aep = aepPunkt()
-  const t = (aep.y - Sy)/3
-  return `C ${aep.x} ${aep.y - t}, ${Sx - t*Math.sin(w)} ${Sy + t*Math.cos(w)}, ${Sx} ${Sy}`
-}
-
 // SVG's für die einzelnen Schnittteile
 const vorderTeil = computed(() => {
 
@@ -73,17 +49,21 @@ const vorderTeil = computed(() => {
   const p4x = (0.25*getVal('HueU')+1)*1.33
   const p4y = getVal('SiH')
 
+  const p6x = 0.25*getVal('HueU')+1 +1
+  const p6y = getVal('SiH') - (getVal('HueU')/20+3)
+
   const p7x = (0.25*getVal('HueU')+1)*1.33 - 2
-  const p7y = getVal('SiH')+ getVal('iBN') + 2
+  const p7y = getVal('SiH') + Math.sqrt(getVal('iBN')**2 - 2**2)   //P4 → P7 ist genau iBN
 
   const p20x = 0
-  const p20y = getVal('SiH')+ getVal('iBN')
+  const p20y = p7y - 2
 
-  const kp1x = (0.25*getVal('HueU')+1)
-  const kp1y = getVal('SiH') - 0.5*(getVal('HueU')/20+3)
+  const kp1x = (p3x + p4x)/2
+  const kp1y = getVal('SiH')
+  const kp2x = p6x
+  const kp2y = (p6y + getVal('SiH'))/2
 
-  return `M ${p1x} ${p1y} L ${p20x} ${p20y} Q ${p20x} ${p20y}, ${p7x} ${p7y} L ${p4x} ${p4y} C ${p4x} ${p4y}, ${kp1x} ${kp1y}, ${p3x} ${p3y} L ${p1x} ${p1y}`
-})
+return `M ${p1x} ${p1y} L ${p20x} ${p20y} Q ${p7x - 8} ${p20y}, ${p7x} ${p7y} L ${p4x} ${p4y} C ${kp1x} ${kp1y}, ${kp2x} ${kp2y}, ${p6x} ${p6y} L ${p3x} ${p3y} L ${p1x} ${p1y}`})
 
 const hinterTeil = computed(() => {
 
@@ -93,19 +73,26 @@ const hinterTeil = computed(() => {
   const p12x = 0.25*getVal('HueU')+1
   const p12y = -3
 
-  const p4x = (0.25*getVal('HueU')+1)*1.33
+  const p4x = (0.25*getVal('HueU')+1)*1.33 + 3.5
   const p4y = getVal('SiH')
 
-  const p7x = (0.25*getVal('HueU')+1)*1.33 - 2
-  const p7y = getVal('SiH')+ getVal('iBN') + 2
+  const laengeVorne = getVal('iBN')   //vorne ist die Innenbeinnaht jetzt genau iBN
+
+  const p7x = (0.25*getVal('HueU')+1)*1.33 
+  const p7y = p4y + Math.sqrt(laengeVorne**2 - (p4x - p7x)**2)
+
+  const p6x = 0.25*getVal('HueU')+1 +1
+  const p6y = getVal('SiH') - (getVal('HueU')/20+3)
 
   const p20x = 0
-  const p20y = getVal('SiH')+ getVal('iBN')
+  const p20y = getVal('SiH') + Math.sqrt(getVal('iBN')**2 - 2**2) - 2   //gleich wie vorne, damit die Seitennaht gleich lang ist
 
-  const kp1x = (0.25*getVal('HueU')+1)
-  const kp1y = getVal('SiH') - 0.5*(getVal('HueU')/20+3)
+  const kp1x = (p12x + p4x)/2
+  const kp1y = getVal('SiH')
+  const kp2x = p6x
+  const kp2y = (p6y + getVal('SiH'))/2
 
-  return `M ${p1x} ${p1y} L ${p20x} ${p20y} Q ${p20x} ${p20y}, ${p7x} ${p7y} L ${p4x} ${p4y} C ${p4x} ${p4y}, ${kp1x} ${kp1y}, ${p12x} ${p12y} L ${p1x} ${p1y}`
+  return `M ${p1x} ${p1y} L ${p20x} ${p20y} Q ${p7x - 8} ${p20y}, ${p7x} ${p7y} L ${p4x} ${p4y} C ${kp1x} ${kp1y}, ${kp2x} ${kp2y}, ${p6x} ${p6y} L ${p12x} ${p12y} L ${p1x} ${p1y}`
 
 })
 
@@ -192,7 +179,9 @@ const downloadA4PDF = () => erstellePDF({
 <template>
   <div class="app-container">
     <div class="info-header">
-      <h1>T-Shirt</h1>
+      <h1>Shorts</h1>
+      <p>Schnittmuster wurde noch nicht probegenäht, weshalb die Passform nicht garantiert werden kann.</p>
+
 
       <!-- Bildercollage: grosses Foto links, drei Fotos in der Mitte, Zeichnung rechts -->
       <div class="collage">
@@ -313,6 +302,7 @@ const downloadA4PDF = () => erstellePDF({
                 :id="innereBeinnaht.id"
                 v-model.number="innereBeinnaht.value"
                 :placeholder="innereBeinnaht.default"
+                min="4"
                 step="0.5"
               />
               <span>{{ innereBeinnaht.unit }}</span>

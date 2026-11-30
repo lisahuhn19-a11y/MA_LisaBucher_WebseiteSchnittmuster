@@ -1,6 +1,8 @@
 <!-- src/views/StartseiteView.vue -->
 <script setup>
 import langarmshirtFoto1 from '@/assets/FotosLangarmshirt/LangarmshirtFoto1.jpg'
+import TShirtFoto1 from '@/assets/FotosTShirt/TShirtFoto1.JPG'
+import ShortsFotoProv from '@/assets/FotosShorts/ShortsFotoProv.PNG'
 import massstab from '@/assets/IconsAlleSchnittmuster/Massstab.svg'
 import stern from '@/assets/IconsAlleSchnittmuster/Stern.svg'
 import stoffrolle from '@/assets/IconsAlleSchnittmuster/Stoffrolle.svg'
@@ -24,7 +26,7 @@ const schnittmuster = [
       {icon: stern, text: 'anfängerfreundlich'},
       {icon: stoffrolle, text: 'Jersey'}
     ],
-    bild: langarmshirtFoto1,
+    bild: TShirtFoto1,
     route: '/tshirt'
   },
   {
@@ -34,7 +36,7 @@ const schnittmuster = [
       {icon: stern, text: 'anfängerfreundlich'},
       {icon: stoffrolle, text: 'Baumwolle, Flanell'}
     ],
-    bild: langarmshirtFoto1,
+    bild: ShortsFotoProv,
     route: '/shorts'
   }
 ]
@@ -43,8 +45,8 @@ const schnittmuster = [
 <template>
   <div>
     <h1>alle Schnittmuster</h1>
-    <h2>hier findest du eine später Auswahl an Schnittmuster</h2>
-    <p>Diese Seite befindet sich momentan noch im Aufbau. Schau Anfangs Dezember nochmals vorbei um dein perfektes Schnittmuster zu finden!</p>
+    <h2>hier findest du eine Auswahl an Schnittmuster</h2>
+    <p>Klicke auf ein Schnittmuster, um mehr Infos zu erhalten und die massgeschneiderte Datei herunterzuladen!</p>
 
     <div class="kachel-raster">
       <RouterLink

@@ -21,8 +21,6 @@ import AlteVersionenView from '@/views/AlteVersionenView.vue'
 import ShortsView from '@/views/ShortsView.vue'
 import BlogView from '@/views/BlogView.vue'
 
-import NotFoundView from '@/views/NotFoundView.vue'
-
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [

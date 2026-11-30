@@ -5,12 +5,12 @@ import { useSchnittmuster } from '@/composables/useSchnittmuster'
 import { bezierLaenge, drehe, pfadPunkte, rahmenVon } from '@/utils/geometrie'
 import { teilDeko, erstellePDF } from '@/utils/pdfExport'
 import logoKleinRaw from '@/assets/Logos/MLogoMiauMass.svg?raw'
-import foto1 from '@/assets/FotosLangarmshirt/LangarmshirtFoto1.jpg'
-import foto2 from '@/assets/FotosLangarmshirt/LangarmshirtFoto2.jpg'
-import foto3 from '@/assets/FotosLangarmshirt/LangarmshirtFoto3.jpg'
-import foto4 from '@/assets/FotosLangarmshirt/LangarmshirtFoto4.jpg'
-import zeichnung from '@/assets/FotosLangarmshirt/LangarmshirtZeichnung.png'
-import modelllaengeBild from '@/assets/IconsAlleSchnittmuster/Modelllaenge.svg'
+import foto1 from '@/assets/FotosTShirt/TShirtFoto1.JPG'
+import foto2 from '@/assets/FotosTShirt/TShirtFoto2.JPG'
+import foto3 from '@/assets/FotosTShirt/TShirtFoto3.JPG'
+import foto4 from '@/assets/FotosTShirt/TShirtFoto4.JPG'
+import zeichnung from '@/assets/FotosTShirt/zeichnungTShirt.png'
+import modelllaengeBild from '@/assets/FotosTShirt/ModellaengeTShirt.svg'
 
 const logoKleinInhalt = logoKleinRaw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
 
@@ -342,11 +342,11 @@ const downloadA4PDF = () => erstellePDF({
 
       <!-- Bildercollage: grosses Foto links, drei Fotos in der Mitte, Zeichnung rechts -->
       <div class="collage">
-        <img :src="foto1" alt="Langarmshirt von vorne" class="collage-gross" />
-        <img :src="foto3" alt="Langarmshirt von hinten" class="collage-oben" />
-        <img :src="foto4" alt="Logo auf dem Langarmshirt" class="collage-unten1" />
-        <img :src="foto2" alt="Langarmshirt getragen" class="collage-unten2" />
-        <img :src="zeichnung" alt="Technische Zeichnung Langarmshirt" class="collage-zeichnung" />
+        <img :src="foto1" alt="TShirt von vorne" class="collage-gross" />
+        <img :src="foto3" alt="TShirt von hinten" class="collage-oben" />
+        <img :src="foto4" alt="Logo auf dem TShirt" class="collage-unten1" />
+        <img :src="foto2" alt="TShirt getragen" class="collage-unten2" />
+        <img :src="zeichnung" alt="Technische Zeichnung TShirt" class="collage-zeichnung" />
       </div>
 
       <div class="info-text">
