@@ -1,9 +1,9 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { onAuthStateChanged, signOut, sendEmailVerification } from 'firebase/auth'
+import { onAuthStateChanged, signOut, sendEmailVerification, deleteUser, reauthenticateWithCredential, EmailAuthProvider } from 'firebase/auth'
 import { useRouter } from 'vue-router'
 import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { collection, addDoc, serverTimestamp, doc, deleteDoc } from 'firebase/firestore'
 import { auth, db, storage } from '@/firebase'
 
 const router = useRouter()
@@ -12,6 +12,10 @@ const isLoading = ref(true)
 const isEmailVerified = ref(false)
 const isSendingEmail = ref(false)
 const emailMessage = ref('')
+
+const deletePassword = ref('')
+const isDeleting = ref(false)
+const deleteMessage = ref('')
 
 const ADMIN_UID = 'jvcxLsj5KfcSROOPYWltdubyusa2'
 const istAdmin = ref(false)
@@ -29,6 +33,38 @@ const firstName = computed(() => {
   if (!currentUser.value || !currentUser.value.displayName) return ''
   return currentUser.value.displayName.split(' ')[0]
 })
+
+const deleteAccount = async () => {
+  if (!deletePassword.value) {
+    deleteMessage.value = 'Bitte gib dein Passwort ein.'
+    return
+  }
+  if (!confirm('Willst du dein Konto und alle gespeicherten Masse wirklich löschen?')) return
+
+  isDeleting.value=true
+  deleteMessage.value = ''
+
+  try {
+    const user = auth.currentUser
+    const credential = EmailAuthProvider.credential(user.email, deletePassword.value)
+    await reauthenticateWithCredential(user, credential)
+    await deleteDoc(doc(db, 'userMeasurements', user.uid))
+    await deleteUser(user)
+    router.push('/')
+  } catch (error) {
+    if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password') {
+      deleteMessage.value = 'Das Passwort ist falsch.'
+    } else if (error.code === 'auth/too-many-requests') {
+      deleteMessage.value = 'Zu viele Versuche. Bitte warte ein paar Minuten.'
+    } else {
+      deleteMessage.value = 'Fehler beim Löschen des Kontos.'
+      console.error('Fehler beim Löschen des Kontos:', error)
+    }
+  } finally {
+    isDeleting.value = false
+  }
+}
+
 
 onMounted(() => {
   onAuthStateChanged(auth, async (user) => {
@@ -148,9 +184,22 @@ const logout = async () => {
       </div>
 
       <h2>Dein Konto</h2>
-      <p>Hier findest du alle deine Masse und hochgeladenen Fotos</p>
+      <p>Hier findest du alle deine Masse</p>
       <button @click="logout">Ausloggen</button>
     </div>
+
+    <div>
+      <h2>Konto löschen</h2>
+      <p>Dein Konto und alle gespeicherten Masse werden endgültig gelöscht.</p>
+      <label for="delete-password">Passwort zur Bestätigung</label> <br>
+      <input id="delete-password" type="password" v-model="deletePassword" />
+      <br>
+      <button @click="deleteAccount" :disabled="isDeleting">
+        {{ isDeleting ? 'Wird gelöscht...' : 'Konto löschen' }}
+      </button>
+      <p v-if="deleteMessage">{{ deleteMessage }}</p>
+    </div>
+  
 
   <div v-if="istAdmin">
     <h2>Neuer Blog-Beitrag</h2>
