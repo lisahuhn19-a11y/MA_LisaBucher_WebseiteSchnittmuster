@@ -1,85 +1,138 @@
+<!-- src/App.vue -->
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import logo from './assets/Logos/MLogoMiauMass.svg'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+  <div class="layout-container">
+    <header class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-logo-container">
+          <img :src="logo" alt="Logo" class="navbar-logo"/>
+        </div>
+      
+        <nav>
+          <RouterLink to="/">Startseite</RouterLink>
+          <RouterLink to="/schnittmuster">alle Schnittmuster</RouterLink>
+          <!--<RouterLink to="/langarmshirt">Langarmshirt</RouterLink>
+          <RouterLink to="/tshirt">T-Shirt</RouterLink>-->
+          <!--<RouterLink to="/messen">Masse nehmen</RouterLink> -->
+          <!--<RouterLink to="/messen1">Messen 1</RouterLink>
+          <RouterLink to="/messen2">Messen 2</RouterLink>
+          <RouterLink to="/messen3">Messen 3</RouterLink>-->
+          <RouterLink to="/messenfinal">Masse nehmen</RouterLink>
+          <!--<RouterLink to="/gallerie">Gallerie</RouterLink> -->
+          <RouterLink to="/blog">Blog</RouterLink>
+          <RouterLink to="/ueber-mich">Über mich</RouterLink>
+          <!--<RouterLink to="/login">Login</RouterLink> -->
+          <RouterLink to="/profil">Profil</RouterLink>
+        </nav>
+      </div>
+    </header>
 
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
-  </header>
+    <main class="content">
+      <RouterView />
+    </main>
 
-  <RouterView />
+    <footer class="footer">
+      <img :src="logo" alt="Logo" class="footer-logo"/>
+      <p>Maturaarbeit von Lisa Bucher | Kontakt: lisahuhn19@gmail.com</p>
+      <p>&copy; 2026 Alle Rechte vorbehalten</p>
+      <p><router-link to="/impressum">Impressum</router-link> | <router-link to="/datenschutz">Datenschutz</router-link> </p>
+    </footer>
+  </div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+.navbar {
+  background-color: #3A0E60;
+  height: 80px;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-content {
+  max-width: 1000px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
+  margin-right: 0;
 }
 
-nav a.router-link-exact-active {
-  color: var(--color-text);
+nav a:last-child {
+  margin-right: 0;
 }
 
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
+.navbar-logo-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  height: 80%;
+  width: auto;
+  object-fit: contain;
 }
 
 nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: #FFDA24;
+  font-weight: 500;
 }
 
-nav a:first-of-type {
-  border: 0;
+nav a.router-link-exact-active {
+  color: #FFEFA3;
+  border-bottom: 2px solid #FFEFA3;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+.content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+.footer {
+  background-color: #3A0E60;
+  color: #e0e0e0;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+.footer-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+  margin: 0 auto 0.8rem auto;
+}
 
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
+.footer p {
+  margin: 0.2rem 0;
+}
 
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
+.footer a {
+  color: #FFDA24
+}
+
+.footer a:hover {
+  color: #FFEFA3
 }
 </style>

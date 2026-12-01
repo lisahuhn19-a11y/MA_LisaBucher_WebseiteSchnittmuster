@@ -1,35 +1,93 @@
-@import './base.css';
-
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+:root {
+  /* Hier die Schriftart für die ganze Webseite ändern */
+  --schrift-text: 'Inter', sans-serif;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+body {
+  font-family: var(--schrift-text);
+  font-size: 18px;
+  color: #313131;
+  background-color: #ececec;
+  line-height: 1.6;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 100px;
+    color: #3A0E60;
+    font-weight: 400;
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+    margin-bottom: 20px;
 }
+
+h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    color: #3A0E60;
+
+    margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+ul {
+  margin-bottom: 40px;
+}
+
+button {
+  width: 120px;
+  height: 40px;
+  color: #000000;
+  background-color: #ffda24;
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  border-radius: 2px;
+}
+
+button:hover {
+  background-color: #FFEFA3;
+}
+
+a {
+  color: #8d3bd4;
+}
+
+a:hover {
+  color: #b772f4;
+}
+
+input[type="radio"] {
+  cursor: pointer;
+  accent-color: #ffda24;
+}
+
+/*<!--Loverine
+//chocolate
+//modernline
+//cross sew
+//cathalia
+//Hand Typewriter
+//stampwriter kit
+//Vogue
+//Print clearly
+//LL Dot
+*/
