@@ -32,7 +32,7 @@ const measurements = ref([
   //{ id: 'gVL',   label: 'Vorderlänge', value: null, default: 45.3, unit: 'cm' },
   //{ id: 'ArL',  label: 'Armlänge', value: null, default: 60, unit: 'cm' },
   { id: 'OaU',  label: 'Oberarmumfang', value: null, default: 28, unit: 'cm' },
-  { id: 'HagU',  label: 'Handgelenkumfang', value: null, default: 15.8, unit: 'cm' },
+  //{ id: 'HagU',  label: 'Handgelenkumfang', value: null, default: 15.8, unit: 'cm' },
   { id: 'HlB',  label: 'Halslochbreite', value: null, default: 6.5, unit: 'cm' }
 ])
 
@@ -43,7 +43,7 @@ const measurementsConstruction = computed(() => [
   //{id: 'VL', value: getVal('gVL')-getVal('HlB')},
   {id: 'ArD', value: getVal('gArD')},
   //{id: 'BrPa', value: getVal('BrPA')},
-  {id: 'HgU', value: getVal('HagU')},
+  //{id: 'HgU', value: getVal('HagU')},
   {id: 'ArLk', value: 22}
 ])
 
@@ -53,7 +53,7 @@ const measurementsCalc = computed(() => [
   {id: 'BrW', value: getVal('BrU')+8},
   {id: 'SuNL', value: getVal('SuB')+1.5},
   {id: 'SuWi+', value: (getVal('SuWi')*Math.PI)/180},
-  {id: 'AESaW', value: getVal('HgU')+6},
+  {id: 'AESaW', value: getVal('OaU')+4},   //kurzer Ärmel: Saumweite vom Oberarm, nicht vom Handgelenk
   {id: 'ArD+', value: getVal('ArD')+1.5},
   {id: 'OaW', value: getVal('OaU')}
 ])
@@ -342,22 +342,22 @@ const downloadA4PDF = () => erstellePDF({
 
       <!-- Bildercollage: grosses Foto links, drei Fotos in der Mitte, Zeichnung rechts -->
       <div class="collage">
-        <img :src="foto1" alt="TShirt von vorne" class="collage-gross" />
-        <img :src="foto3" alt="TShirt von hinten" class="collage-oben" />
-        <img :src="foto4" alt="Logo auf dem TShirt" class="collage-unten1" />
-        <img :src="foto2" alt="TShirt getragen" class="collage-unten2" />
-        <img :src="zeichnung" alt="Technische Zeichnung TShirt" class="collage-zeichnung" />
+        <img :src="foto1" alt="T-Shirt von vorne" class="collage-gross" />
+        <img :src="foto3" alt="T-Shirt von hinten" class="collage-oben" />
+        <img :src="foto4" alt="Logo auf dem T-Shirt" class="collage-unten1" />
+        <img :src="foto2" alt="T-Shirt getragen" class="collage-unten2" />
+        <img :src="zeichnung" alt="Technische Zeichnung T-Shirt" class="collage-zeichnung" />
       </div>
 
       <div class="info-text">
         <h2>T-Shirt</h2>
-        <p>Ein lockeres Basic für jeden Tag: Das T-Shirt hat einen geraden, bequemen Schnitt, einen Rundhalsausschnitt mit Bündchen und einen einfachen, angesetzten Ärmel. Der Schnitt ist unisex und passt deshalb für Damen und Herren gleichermassen.</p>
+        <p>Ein lockeres Basic für jeden Tag: Das T-Shirt hat einen geraden, bequemen Schnitt, einen Rundhalsausschnitt mit Bündchen und einen einfachen, angesetzten Ärmel.</p>
         <p>Weil das Schnittmuster nach deinen eigenen Massen erstellt wird, sitzt es genau so, wie es soll. Die Länge bestimmst du selbst über die Modelllänge: von hüftlang bis länger, ganz nach deinem Geschmack.</p>
         <p>Die Konstruktion ist einfach und gut zu nähen, ideal also auch für Anfänger:innen. Nähen kannst du das Shirt aus Jersey oder Sweat, wichtig ist nur, dass der Stoff dehnbar ist.</p>
 
         <h3>Auf einen Blick</h3>
         <ul>
-          <li>Passform: locker, gerade, unisex</li>
+          <li>Passform: locker, gerade</li>
           <li>Ausschnitt: Rundhals mit Bündchen</li>
           <li>Ärmel und Saum: umgenäht</li>
           <li>Stoff: dehnbare Stoffe wie Jersey oder Sweat</li>

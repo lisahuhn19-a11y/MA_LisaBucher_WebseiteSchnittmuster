@@ -25,13 +25,14 @@ export function useMessen(measurements) {
     const viewMode = ref('all')
 
     const clothes = ref([
-        {id: 'rock', name: 'Rock'},
+        //{id: 'rock', name: 'Rock'},
         {id: 'top', name: 'T-Shirt'},
-        {id: 'hose', name: 'Hose'},
-        {id: 'shirt', name: 'Langarmshirt'}
+        //{id: 'hose', name: 'Hose'},
+        {id: 'shirt', name: 'Langarmshirt'},
+        {id: 'shorts', name: 'Shorts'}
     ])
 
-    const selectedCloth = ref('rock')
+    const selectedCloth = ref('top')
     const selectedSize = ref('M')
     const activeFrames = ref(['front'])
     const activeMeasurementId = ref(null)

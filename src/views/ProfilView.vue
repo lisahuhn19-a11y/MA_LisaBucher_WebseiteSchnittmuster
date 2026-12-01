@@ -169,7 +169,7 @@ const logout = async () => {
 
   <div v-else>
     <div>
-      <h1>Willkommen {{ firstName }}</h1>
+      <h1>Willkommen, {{ firstName }}</h1>
 
       <div v-if="!isEmailVerified" class="verify-hint">
         <p><strong>Deine E-Mail-Adresse ist noch nicht bestätigt.</strong></p>
@@ -184,7 +184,7 @@ const logout = async () => {
       </div>
 
       <h2>Dein Konto</h2>
-      <p>Hier findest du alle deine Masse</p>
+      
       <button @click="logout">Ausloggen</button>
     </div>
 

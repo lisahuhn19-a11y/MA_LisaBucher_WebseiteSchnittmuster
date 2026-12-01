@@ -7,8 +7,8 @@ import { useMessen } from '@/composables/useMessen'
 const measurements = ref([
     {id: 'KoeH', label: 'Körperhöhe', value: null, unit: 'cm', tags:['top', 'shirt']},
     {id: 'BrU', label: 'Brustumfang', value: null, unit: 'cm', tags:['top', 'shirt']},
-    {id: 'TaU', label: 'Taillenumfang waagerecht', value: null, unit: 'cm', tags: ['rock', 'top', 'hose', 'shirt']},
-    {id: 'HueU', label: 'Hüftumfang', value: null, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt']},
+    {id: 'TaU', label: 'Taillenumfang waagerecht', value: null, unit: 'cm', tags: ['rock', 'top', 'hose', 'shirt', 'shorts']},
+    {id: 'HueU', label: 'Hüftumfang', value: null, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt', 'shorts']},
     //{id: 'nTaU', label: 'natürlicher Taillenumfang', value: null, unit: 'cm', tags:[]},
     {id: 'vTaA', label: 'vorderer Taillenabstand', value: null, unit: 'cm', tags:['rock']},
     {id: 'sTaA', label: 'seitlicher Taillenabstand', value: null, unit: 'cm', tags:['rock']},
@@ -39,7 +39,7 @@ const measurements = ref([
     {id: 'SuWi', label: 'Schulterwinkel', value: null, unit: '°', tags:['top', 'shirt']},
     //{id: 'SuH', label: 'Schulterhöhe', value: null, unit: 'cm', tags:[]},
     {id: 'HueT', label: 'Hüfttiefe', value: null, unit: 'cm', tags:['rock', 'top', 'shirt']},
-    {id: 'SiH', label: 'Sitzhöhe', value: null, unit: 'cm', tags:['hose']},
+    {id: 'SiH', label: 'Sitzhöhe', value: null, unit: 'cm', tags:['hose', 'shorts']},
     {id: 'SrH', label: 'Schritthöhe', value: null, unit: 'cm', tags:['hose']},
     {id: 'OsU', label: 'Oberschenkelumfang', value: null, unit: 'cm', tags:['hose']},
     {id: 'KnU', label: 'Knieumfang', value: null, unit: 'cm', tags:['hose']},
@@ -66,21 +66,21 @@ const { currentUser, isLoading, isSaving, isSaved, viewModes, viewMode, clothes,
     <div v-else>
         <h2>Wichtiges zum Messen</h2>
         <ul>
-            <li>Suche eine Person, die dir beim Messen hilft. Besonders für die Rückenmasse ist es schwierig sich selbst zu messen.</li>
+            <li>Suche eine Person, die dir beim Messen hilft. Besonders für die Rückenmasse ist es schwierig, sich selbst zu messen.</li>
             <li>Trage eng anliegende Kleidung oder Unterwäsche, damit deine Körperform gut sichtbar ist.</li>
             <li>Benutze ein flexibles Massband.</li>
             <li>Halte ein Geodreieck bereit.</li>
             <li>Halte Klebeband, Schnur oder Kajalstift bereit, um gewisse Punkte am Körper zu markieren.</li>
-            <li>Messe dich am besten vor einem Spiegel, damit du gut siehts wo das Messband liegt.</li>
+            <li>Miss dich am besten vor einem Spiegel, damit du gut siehst, wo das Massband liegt.</li>
             <li>Achte beim Vermessen auf eine aufrechte Haltung.</li>
             <li>Achte darauf, dass das Massband deinen Körper berührt, jedoch nicht einschneidet. (nicht schummeln ;-)</li>
         </ul>
-        <h2>vor dem Messen</h2>
+        <h2>Vor dem Messen</h2>
         <ul>
-            <li>Markiere deine Taille (die schmalste Stelle zwischen unterem Rippenbogen und Beckenkamm), indem du eine Schnur oder ähnliches herumbindest.</li>
+            <li>Markiere deine Taille (die schmalste Stelle zwischen unterem Rippenbogen und Beckenkamm), indem du eine Schnur oder Ähnliches herumbindest.</li>
             <li>Markiere den 7. Halswirbel mit einem Stück Klebeband oder Kajalstift. Der 7. 
                 Halswirbel ertastest du, indem du den Kopf leicht nach vorne neigst. Der Knochen, der 
-                jetzt am stärksten im Nacken hervorsteht ist dein 7. Halswirbel.</li>
+                jetzt am stärksten im Nacken hervorsteht, ist dein 7. Halswirbel.</li>
         </ul>
 
         <div class="controls">

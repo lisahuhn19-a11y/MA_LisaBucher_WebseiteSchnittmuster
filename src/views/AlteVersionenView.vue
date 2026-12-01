@@ -14,9 +14,9 @@
     <ul>
         <li>Ich konnte meine Masse mit dieser Variante schnell erfassen</li>
         <li>Ich war mir sicher, dass ich die Masse an der richtigen Stelle gemessen und eingetragen habe</li>
-        <li>Es war für mich einfach die geforderten Masse zu verstehen</li>
+        <li>Es war für mich einfach, die geforderten Masse zu verstehen</li>
         <li>Die Reihenfolge der Masse ermöglichte einen unterbrechungsfreien Messablauf und wirkte intuitiv</li>
     </ul>
-    <p>Bei der Auswertung kam schliesslich heraus, dass die Variante 2 am besten war, gefolgt von Variante 3. Besonders bei der Schnelligkeit war die 2. Variante besser als die dritte. Darum wurde für die finale Version der Webseite ein einseitiges Formular gewählt, welches durch die Textbeschreibungen und Fehlermeldungen für unrealistische Masse ergänzt wurden.</p>
+    <p>Bei der Auswertung kam schliesslich heraus, dass die Variante 2 am besten war, gefolgt von Variante 3. Besonders bei der Schnelligkeit war die 2. Variante besser als die dritte. Darum wurde für die finale Version der Webseite ein einseitiges Formular gewählt, welches durch die Textbeschreibungen und Fehlermeldungen für unrealistische Masse ergänzt wurde.</p>
   </div>
 </template>

@@ -354,13 +354,13 @@ const downloadA4PDF = () => erstellePDF({
 
       <div class="info-text">
         <h2>Langarmshirt</h2>
-        <p>Ein lockeres Basic für jeden Tag: Das Langarmshirt hat einen geraden, bequemen Schnitt, einen Rundhalsausschnitt mit Bündchen und einen einfachen, angesetzten Ärmel. Der Schnitt ist unisex und passt deshalb für Damen und Herren gleichermassen.</p>
+        <p>Ein lockeres Basic für jeden Tag: Das Langarmshirt hat einen geraden, bequemen Schnitt, einen Rundhalsausschnitt mit Bündchen und einen einfachen, angesetzten Ärmel.</p>
         <p>Weil das Schnittmuster nach deinen eigenen Massen erstellt wird, sitzt es genau so, wie es soll. Die Länge bestimmst du selbst über die Modelllänge: von hüftlang bis länger, ganz nach deinem Geschmack.</p>
         <p>Die Konstruktion ist einfach und gut zu nähen, ideal also auch für Anfänger:innen. Nähen kannst du das Shirt aus Jersey oder Sweat, wichtig ist nur, dass der Stoff dehnbar ist.</p>
 
         <h3>Auf einen Blick</h3>
         <ul>
-          <li>Passform: locker, gerade, unisex</li>
+          <li>Passform: locker, gerade</li>
           <li>Ausschnitt: Rundhals mit Bündchen</li>
           <li>Ärmel und Saum: umgenäht</li>
           <li>Stoff: dehnbare Stoffe wie Jersey oder Sweat</li>

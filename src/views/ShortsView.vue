@@ -185,25 +185,25 @@ const downloadA4PDF = () => erstellePDF({
 
       <!-- Bildercollage: grosses Foto links, drei Fotos in der Mitte, Zeichnung rechts -->
       <div class="collage">
-        <img :src="foto1" alt="Langarmshirt von vorne" class="collage-gross" />
-        <img :src="foto3" alt="Langarmshirt von hinten" class="collage-oben" />
-        <img :src="foto4" alt="Logo auf dem Langarmshirt" class="collage-unten1" />
-        <img :src="foto2" alt="Langarmshirt getragen" class="collage-unten2" />
-        <img :src="zeichnung" alt="Technische Zeichnung Langarmshirt" class="collage-zeichnung" />
+        <img :src="foto1" alt="Shorts provisorisch" class="collage-gross" />
+        <img :src="foto3" alt="Shorts provisorisch" class="collage-oben" />
+        <img :src="foto4" alt="Shorts provisorisch" class="collage-unten1" />
+        <img :src="foto2" alt="Shorts provisorisch" class="collage-unten2" />
+        <img :src="zeichnung" alt="Technische Zeichnung Shorts" class="collage-zeichnung" />
       </div>
 
       <div class="info-text">
         <h2>Shorts</h2>
-        <p>Bequem von morgens bis abends: Die Shorts hat einen lockeren, geraden Schnitt mit viel Bewegungsfreiheit und einen elastischen Gummibund, der angenehm sitzt, ohne einzuengen.</p>
-        <p>Weil das Schnittmuster nach deinen eigenen Massen erstellt wird, passt die Shorts perfekt zu deinem Körper. Die Beinlänge bestimmst du selbst: von kurz und sportlich bis etwas länger, ganz wie du es magst.</p>
-        <p>Die Shorts besteht aus wenigen Teilen und ist schnell genäht, also auch für Anfängerinnen und Anfänger geeignet. Am besten eignen sich leichte, atmungsaktive Stoffe wie Baumwolle oder Flanell. Für den Bund brauchst du zusätzlich ein Gummiband.</p>
+        <p>Bequem von morgens bis abends: Die Shorts haben einen lockeren, geraden Schnitt mit viel Bewegungsfreiheit und einen elastischen Gummibund, der angenehm sitzt, ohne einzuengen.</p>
+        <p>Weil das Schnittmuster nach deinen eigenen Massen erstellt wird, passen die Shorts perfekt zu deinem Körper. Die Beinlänge bestimmst du selbst: von kurz und sportlich bis etwas länger, ganz wie du es magst.</p>
+        <p>Die Shorts bestehen aus wenigen Teilen und sind schnell genäht, also auch für Anfängerinnen und Anfänger geeignet. Am besten eignen sich leichte, atmungsaktive Stoffe wie Baumwolle oder Flanell. Für den Bund brauchst du zusätzlich ein Gummiband.</p>
 
         <h3>Auf einen Blick</h3>
         <ul>
-          <li>Passform: locker, gerade, unisex</li>
+          <li>Passform: locker, gerade</li>
           <li>Bund: elastisch mit Gummizug</li>
           <li>Saum: umgenäht</li>
-          <li>Stoff: leichte, atmungsaktive wie Baumwolle oder Flanell</li>
+          <li>Stoff: leichte, atmungsaktive Stoffe wie Baumwolle oder Flanell</li>
           <li>Schwierigkeit: anfängerfreundlich</li>
           <li>Nahtzugabe: nicht enthalten, bitte beim Zuschneiden hinzufügen</li>
           <li>Nähanleitung: nicht enthalten</li>
@@ -295,7 +295,7 @@ const downloadA4PDF = () => erstellePDF({
           <img :src="modelllaengeBild" alt="innere Beinnaht" class="modelllaenge-bild" />
           <div>
             <h2>innere Beinnaht</h2>
-            <p class="modelllaenge-text">Die innere Beinnaht beschreibt, wie lange das Hosenbein ist.</p>
+            <p class="modelllaenge-text">Die innere Beinnaht beschreibt, wie lang das Hosenbein ist.</p>
             <div class="input-field-wrapper">
               <input
                 type="number"

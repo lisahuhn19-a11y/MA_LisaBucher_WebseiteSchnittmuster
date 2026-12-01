@@ -9,8 +9,8 @@ const highlightWidth = ref(4)
 const measurements = ref([
     {id: 'KoeH', label: 'Körperhöhe', frames: ['front'], value: sizeChart.M.KoeH, unit: 'cm', tags:['top', 'shirt']},
     {id: 'BrU', label: 'Brustumfang', frames: ['front'], value: sizeChart.M.BrU, unit: 'cm', tags:['top', 'shirt']},
-    {id: 'TaU', label: 'Taillenumfang waagerecht', frames: ['front'], value: sizeChart.M.TaU, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt']},
-    {id: 'HueU', label: 'Hüftumfang', frames: ['front'], value: sizeChart.M.HueU, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt']},
+    {id: 'TaU', label: 'Taillenumfang waagerecht', frames: ['front'], value: sizeChart.M.TaU, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt', 'shorts']},
+    {id: 'HueU', label: 'Hüftumfang', frames: ['front'], value: sizeChart.M.HueU, unit: 'cm', tags:['rock', 'top', 'hose', 'shirt', 'shorts']},
     {id: 'vTaA', label: 'vorderer Taillenabstand', frames: ['side'], value: sizeChart.M.vTaA, unit: 'cm', tags:['rock']},
     {id: 'sTaA', label: 'seitlicher Taillenabstand', frames: ['side'], value: sizeChart.M.sTaA, unit: 'cm', tags:['rock']},
     {id: 'hTaA', label: 'hinterer Taillenabstand', frames: ['side'], value: sizeChart.M.hTaA, unit: 'cm', tags:['rock']},
@@ -28,7 +28,7 @@ const measurements = ref([
     {id: 'HagU', label: 'Handgelenkumfang', frames: ['front'], value: sizeChart.M.HagU, unit: 'cm', tags:['shirt']},
     {id: 'SuWi', label: 'Schulterwinkel', frames: ['front'], value: sizeChart.M.SuWi, unit: '°', tags:['top', 'shirt']},
     {id: 'HueT', label: 'Hüfttiefe', frames: ['front'], value: sizeChart.M.HueT, unit: 'cm', tags:['rock', 'top', 'shirt']},
-    {id: 'SiH', label: 'Sitzhöhe', frames: ['leg'], value: sizeChart.M.SiH, unit: 'cm', tags:['hose']},
+    {id: 'SiH', label: 'Sitzhöhe', frames: ['leg'], value: sizeChart.M.SiH, unit: 'cm', tags:['hose', 'shorts']},
     {id: 'SrH', label: 'Schritthöhe', frames: ['front'], value: sizeChart.M.SrH, unit: 'cm', tags:['hose']},
     {id: 'OsU', label: 'Oberschenkelumfang', frames: ['leg'], value: sizeChart.M.OsU, unit: 'cm', tags:['hose']},
     {id: 'KnU', label: 'Knieumfang', frames: ['leg'], value: sizeChart.M.KnU, unit: 'cm', tags:['hose']},
@@ -55,21 +55,21 @@ const { currentUser, isLoading, isSaving, isSaved, viewModes, viewMode, clothes,
     <div v-else>
         <h2>Wichtiges zum Messen</h2>
         <ul>
-            <li>Suche eine Person, die dir beim Messen hilft. Besonders für die Rückenmasse ist es schwierig sich selbst zu messen.</li>
+            <li>Suche eine Person, die dir beim Messen hilft. Besonders für die Rückenmasse ist es schwierig, sich selbst zu messen.</li>
             <li>Trage eng anliegende Kleidung oder Unterwäsche, damit deine Körperform gut sichtbar ist.</li>
             <li>Benutze ein flexibles Massband.</li>
             <li>Halte ein Geodreieck bereit.</li>
             <li>Halte Klebeband, Schnur oder Kajalstift bereit, um gewisse Punkte am Körper zu markieren.</li>
-            <li>Messe dich am besten vor einem Spiegel, damit du gut siehts wo das Messband liegt.</li>
+            <li>Miss dich am besten vor einem Spiegel, damit du gut siehst, wo das Massband liegt.</li>
             <li>Achte beim Vermessen auf eine aufrechte Haltung.</li>
             <li>Achte darauf, dass das Massband deinen Körper berührt, jedoch nicht einschneidet. (nicht schummeln ;-)</li>
         </ul>
-        <h2>vor dem Messen</h2>
+        <h2>Vor dem Messen</h2>
         <ul>
-            <li>Markiere deine Taille (die schmalste Stelle zwischen unterem Rippenbogen und Beckenkamm), indem du eine Schnur oder ähnliches herumbindest.</li>
+            <li>Markiere deine Taille (die schmalste Stelle zwischen unterem Rippenbogen und Beckenkamm), indem du eine Schnur oder Ähnliches herumbindest.</li>
             <li>Markiere den 7. Halswirbel mit einem Stück Klebeband oder Kajalstift. Der 7. 
                 Halswirbel ertastest du, indem du den Kopf leicht nach vorne neigst. Der Knochen, der 
-                jetzt am stärksten im Nacken hervorsteht ist dein 7. Halswirbel.</li>
+                jetzt am stärksten im Nacken hervorsteht, ist dein 7. Halswirbel.</li>
         </ul>
 
         <div class="controls">

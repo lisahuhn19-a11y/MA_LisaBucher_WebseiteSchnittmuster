@@ -26,7 +26,7 @@ onMounted(() => {
       <h2>Wie funktioniert es?</h2>      
     </div>
     
-    <p>1. <RouterLink to="/messenfinal">Erfasse deine Masse</RouterLink> -> 2. <RouterLink to="/schnittmuster">Suche dein Schnittmuster aus</RouterLink> -> 3. lade das PDF herunter und drucke es aus -> 4. bereit zum nähen</p>
+    <p>1. <RouterLink to="/messenfinal">Erfasse deine Masse</RouterLink> -> 2. <RouterLink to="/schnittmuster">Suche dein Schnittmuster aus</RouterLink> -> 3. lade das PDF herunter und drucke es aus -> 4. bereit zum Nähen</p>
 
     <div v-if="!currentUser">
       <p>Registriere dich <RouterLink to="/registrieren">hier</RouterLink>, um deine Masse zu speichern.</p>
@@ -35,9 +35,9 @@ onMounted(() => {
     <h2>Häufig gestellte Fragen</h2>
     <details>
       <summary>Warum braucht es so viele Masse?</summary>
-      <p>Damit es sich lohnt ein massgeschneidertes Kleidungsstück zu nähen, muss es auch genau passen 
-        und darum braucht es all diese Masse. Falls du nur ein bestimmtes Kleidungsstück wie z.B. einen 
-        Rock nähen willst, kannst du das auf der Seite <RouterLink to="/messenfinal">Masse nehmen</RouterLink>
+      <p>Damit es sich lohnt, ein massgeschneidertes Kleidungsstück zu nähen, muss es auch genau passen
+        und darum braucht es all diese Masse. Falls du nur ein bestimmtes Kleidungsstück wie z.B.
+        Shorts nähen willst, kannst du das auf der Seite <RouterLink to="/messenfinal">Masse nehmen</RouterLink>
         oben auswählen und dann erscheinen nur die für dieses Kleidungsstück
         relevanten Masse.</p>
     </details>
@@ -55,13 +55,13 @@ onMounted(() => {
     </details>
     <details>
       <summary>Brauche ich Vorkenntnisse im Nähen?</summary>
-      <p>Die Schnittmuster sind keine Anleitung zum Nähen lernen, jedoch ist bei jedem Schnittmuster zu sehen welcher Schwierigkeitsgrad es hat.</p>
+      <p>Die Schnittmuster sind keine Anleitung zum Nähenlernen, jedoch ist bei jedem Schnittmuster zu sehen, welcher Schwierigkeitsgrad es hat.</p>
     </details>
 
   </div>
 </template>
 
-<style>
+<style scoped>
 .startseite-kopf {
   margin: 20px 0 60px;         /* mehr Luft vor dem nächsten Abschnitt */
 }

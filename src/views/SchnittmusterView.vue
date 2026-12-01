@@ -45,7 +45,7 @@ const schnittmuster = [
 <template>
   <div>
     <h1>alle Schnittmuster</h1>
-    <h2>hier findest du eine Auswahl an Schnittmuster</h2>
+    <h2>hier findest du eine Auswahl an Schnittmustern</h2>
     <p>Klicke auf ein Schnittmuster, um mehr Infos zu erhalten und die massgeschneiderte Datei herunterzuladen!</p>
 
     <div class="kachel-raster">

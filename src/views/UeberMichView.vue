@@ -10,22 +10,22 @@ import ballettImg from '@/assets/FotosUeberMich/TascheBallett.jpg';
 const bilder = [
   {
     src: palmeImg,
-    alt: 'PalmeKostuem',
+    alt: 'Selbstgenähtes Palmenkostüm',
     caption: 'selbstgenähtes Palmenkostüm für die Fasnacht',
   },
   {
     src: coronaImg,
-    alt: 'Corona',
-    caption: 'Nähen während dem Corona Lockdown. Es entstanden Hosen und T-Shirts',
+    alt: 'Nähen während des Corona-Lockdowns',
+    caption: 'Nähen während des Corona-Lockdowns. Es entstanden Hosen und T-Shirts',
   },
   {
     src: lisaImg,
-    alt: 'Naehenfrueh',
-    caption: 'Nähen mit der grossen "erwachsenen"- Nähmaschine',
+    alt: 'Nähen an der Erwachsenen-Nähmaschine',
+    caption: 'Nähen mit der grossen «Erwachsenen-Nähmaschine»',
   },
   {
     src: ballettImg,
-    alt: 'TascheBallett',
+    alt: 'Selbstgenähte Tasche mit Spitzenschuhen',
     caption: 'selbstgenähte Tasche mit Spitzenschuhen drauf',
   },
 ];
@@ -66,12 +66,12 @@ function scrollZurueck() {
     <h2>Finale Version der Masseingabe</h2>
     <p>Hier erfährst du, wie die finale Version der Masseingabe entstanden ist: <RouterLink to="/alteVersionen">Masseingabe</RouterLink></p>
 
-    <h2>Github</h2>
-    <a href="https://github.com/lisahuhn19-a11y/MA_LisaBucher_WebseiteSchnittmuster.git" target="_blank">github MA_LisaBucher_WebseiteSchnittmuster.git</a>
+    <h2>GitHub</h2>
+    <a href="https://github.com/lisahuhn19-a11y/MA_LisaBucher_WebseiteSchnittmuster.git" target="_blank">GitHub MA_LisaBucher_WebseiteSchnittmuster.git</a>
 
   </div>
 </template>
-<style>
+<style scoped>
 .karussell-wrapper {
   position: relative;
   display: flex;
